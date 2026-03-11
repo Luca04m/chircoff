@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chircoff — Documentação Visual Profissional</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=Pinyon+Script&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="shared.css">
+  <style>
+
+    /* ============================
+       BASE — MOBILE FIRST
+       Announce 38px + Nav 64px = 102px
+    ============================ */
+    body { padding-top: 102px; }
+    nav { top: 38px; }
+
+    /* ============================
+       ANNOUNCEMENT BAR
+    ============================ */
+    .announce {
+      height: 38px;
+      background: var(--terra);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      overflow: hidden;
+    }
+
+    .announce p {
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.9);
+      white-space: nowrap;
+    }
+
+    .announce-dot {
+      width: 3px; height: 3px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.4);
+      flex-shrink: 0;
+    }
+
+    /* Hide extra items on mobile */
+    .announce .announce-dot:not(:first-of-type),
+    .announce p:last-child { display: none; }
+
+    /* ============================
+       HERO — MOBILE FIRST: STACKED
+    ============================ */
+    .hero {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hero-dark {
+      background: var(--charcoal);
+      padding: 3rem 5% 3.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 2.5rem;
+      position: relative;
+      overflow: hidden;
+      min-height: 75vw;
+    }
+
+    .hero-dark::after {
+      content: '';
+      position: absolute;
+      bottom: -60px; right: -60px;
+      width: 220px; height: 220px;
+      border-radius: 50%;
+      border: 1px solid rgba(196,168,130,0.08);
+      pointer-events: none;
+    }
+
+    .hero-dark-top {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.62rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 500;
+    }
+
+    .hero-name {
+      font-family: var(--font-serif);
+      font-size: clamp(3rem, 14vw, 7rem);
+      font-weight: 600;
+      color: var(--white);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      line-height: 1;
+    }
+
+    .hero-name span { color: var(--terra); }
+
+    .hero-dark-bottom {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .hero-meta {
+      display: flex;
+      gap: 1.25rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .hero-meta-item {
+      font-size: 0.68rem;
+      font-weight: 300;
+      color: rgba(255,255,255,0.35);
+      letter-spacing: 0.06em;
+    }
+
+    .hero-meta-divider {
+      width: 1px; height: 16px;
+      background: rgba(255,255,255,0.1);
+    }
+
+    .hero-cta-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .hero-cta-group .btn-primary,
+    .hero-cta-group .btn-outline-light {
+      width: 100%;
+      justify-content: center;
+      padding: 1rem;
+      font-size: 0.76rem;
+    }
+
+    /* Lado claro */
+    .hero-light {
+      background: var(--linen);
+      padding: 3rem 5%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .hero-tagline-script {
+      font-family: var(--font-script);
+      font-size: clamp(2.2rem, 9vw, 4.5rem);
+      color: var(--terra);
+      line-height: 1.1;
+      margin-bottom: 2rem;
+    }
+
+    .hero-statement {
+      font-family: var(--font-serif);
+      font-size: clamp(1.45rem, 4.5vw, 2.4rem);
+      font-weight: 300;
+      color: var(--charcoal);
+      line-height: 1.45;
+      margin-bottom: 2rem;
+    }
+
+    .hero-statement strong {
+      font-weight: 500;
+      font-style: italic;
+    }
+
+    .hero-pills {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .hero-pill {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.82rem;
+      font-weight: 300;
+      color: var(--warm-gray);
+    }
+
+    .hero-pill::before {
+      content: '';
+      width: 20px; height: 1px;
+      background: var(--terra);
+      flex-shrink: 0;
+    }
+
+    /* ============================
+       FAIXA — MANIFESTO
+    ============================ */
+    .faixa-manifesto {
+      background: var(--terra);
+      padding: 2rem 5%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+    }
+
+    .faixa-manifesto-text {
+      font-family: var(--font-serif);
+      font-size: clamp(1.05rem, 4vw, 1.8rem);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--white);
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    .faixa-manifesto-divider {
+      display: none;
+    }
+
+    /* ============================
+       O GAP
+    ============================ */
+    .gap-section {
+      background: var(--charcoal-2);
+      padding: 4rem 5%;
+    }
+
+    .gap-header {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      align-items: end;
+      margin-bottom: 2.5rem;
+    }
+
+    .gap-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 7vw, 3.8rem);
+      font-weight: 400;
+      color: var(--white);
+      line-height: 1.15;
+    }
+
+    .gap-title em { font-style: italic; color: var(--gold); }
+
+    .gap-desc {
+      font-size: 0.93rem;
+      font-weight: 300;
+      color: rgba(255,255,255,0.45);
+      line-height: 1.85;
+    }
+
+    .gap-diagram {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+
+    .gap-bloco {
+      padding: 2rem 1.5rem;
+      border: 1px solid rgba(255,255,255,0.07);
+    }
+
+    .gap-bloco.mercado { background: rgba(255,255,255,0.03); }
+
+    .gap-bloco.chircoff {
+      background: var(--terra);
+      border-color: var(--terra);
+    }
+
+    .gap-bloco-arrow { display: none; }
+
+    .gap-bloco-label {
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      font-weight: 500;
+      margin-bottom: 1rem;
+    }
+
+    .gap-bloco.mercado .gap-bloco-label { color: rgba(255,255,255,0.35); }
+    .gap-bloco.chircoff .gap-bloco-label { color: rgba(255,255,255,0.7); }
+
+    .gap-bloco-title {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      font-weight: 500;
+      margin-bottom: 1.25rem;
+    }
+
+    .gap-bloco.mercado .gap-bloco-title { color: rgba(255,255,255,0.6); }
+    .gap-bloco.chircoff .gap-bloco-title { color: var(--white); }
+
+    .gap-bloco-lista { list-style: none; }
+
+    .gap-bloco-lista li {
+      font-size: 0.83rem;
+      font-weight: 300;
+      padding: 0.3rem 0 0.3rem 1.1rem;
+      position: relative;
+      line-height: 1.5;
+    }
+
+    .gap-bloco.mercado .gap-bloco-lista li { color: rgba(255,255,255,0.3); }
+    .gap-bloco.mercado .gap-bloco-lista li::before {
+      content: '×'; position: absolute; left: 0; color: rgba(255,255,255,0.2);
+    }
+    .gap-bloco.chircoff .gap-bloco-lista li { color: rgba(255,255,255,0.9); }
+    .gap-bloco.chircoff .gap-bloco-lista li::before {
+      content: '✓'; position: absolute; left: 0; color: rgba(255,255,255,0.6); font-size: 0.7rem;
+    }
+
+    /* ============================
+       PROCESSO — TIMELINE
+    ============================ */
+    .processo {
+      padding: 4rem 5%;
+      background: var(--linen);
+    }
+
+    .processo-header {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .processo-header-left { max-width: 100%; }
+
+    .processo-script {
+      font-family: var(--font-script);
+      font-size: 2.5rem;
+      color: var(--terra);
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+
+    .processo-steps { position: relative; }
+
+    .processo-steps::before {
+      content: '';
+      position: absolute;
+      left: 24px; top: 0; bottom: 0;
+      width: 1px;
+      background: linear-gradient(180deg, var(--terra) 0%, var(--gold) 50%, transparent 100%);
+    }
+
+    .step-item {
+      display: grid;
+      grid-template-columns: 48px 1fr;
+      gap: 1.5rem;
+      padding-bottom: 2.5rem;
+      position: relative;
+    }
+
+    .step-item:last-child { padding-bottom: 0; }
+
+    .step-num {
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      background: var(--linen);
+      border: 1px solid var(--terra);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      font-style: italic;
+      color: var(--terra);
+      flex-shrink: 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    .step-content { padding-top: 0.6rem; }
+
+    .step-eyebrow {
+      font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--terra); font-weight: 500; margin-bottom: 0.4rem;
+    }
+
+    .step-title {
+      font-family: var(--font-serif); font-size: 1.3rem; font-weight: 500;
+      color: var(--charcoal); margin-bottom: 0.5rem;
+    }
+
+    .step-desc {
+      font-size: 0.88rem; font-weight: 300; color: var(--warm-gray);
+      line-height: 1.75; max-width: 100%;
+    }
+
+    .step-tempo {
+      display: inline-block; margin-top: 0.65rem;
+      font-size: 0.7rem; color: var(--gold);
+      background: rgba(196,168,130,0.1);
+      padding: 0.22rem 0.65rem; letter-spacing: 0.04em;
+    }
+
+    /* ============================
+       PACOTES
+    ============================ */
+    .pacotes {
+      padding: 4rem 5%;
+      background: var(--linen-2);
+    }
+
+    .pacotes-header {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .pacotes-nota-header {
+      font-size: 0.83rem; font-weight: 300;
+      color: var(--warm-gray); line-height: 1.75;
+      text-align: left;
+    }
+
+    .pacotes-grid-3,
+    .pacotes-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0;
+      background: rgba(196,168,130,0.15);
+      margin-bottom: 0;
+    }
+
+    .pacotes-grid-3 { margin-bottom: 0; }
+    .pacotes-grid-2 { margin-bottom: 2rem; }
+
+    .pk {
+      background: var(--white);
+      padding: 2rem 1.5rem;
+      position: relative;
+      border-bottom: 1px solid rgba(196,168,130,0.15);
+    }
+
+    .pk:last-child { border-bottom: none; }
+
+    .pk.hero-pk { background: var(--charcoal); }
+
+    .pk-tag {
+      position: absolute; top: 0; left: 1.5rem;
+      transform: translateY(-50%);
+      background: var(--terra); color: var(--white);
+      font-size: 0.6rem; font-weight: 500;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      padding: 0.22rem 0.65rem;
+    }
+
+    .pk-name {
+      font-family: var(--font-serif); font-size: 1.4rem;
+      font-weight: 400; color: var(--charcoal); margin-bottom: 0.2rem;
+    }
+
+    .pk.hero-pk .pk-name { color: var(--white); }
+
+    .pk-duracao { font-size: 0.7rem; color: var(--terra-light); letter-spacing: 0.04em; margin-bottom: 1.5rem; }
+
+    .pk-preco {
+      font-family: var(--font-serif); font-size: 2rem;
+      font-weight: 300; color: var(--charcoal); line-height: 1; margin-bottom: 0.2rem;
+    }
+
+    .pk.hero-pk .pk-preco { color: var(--gold); }
+
+    .pk-parcela { font-size: 0.68rem; color: var(--warm-gray); margin-bottom: 1.5rem; }
+    .pk.hero-pk .pk-parcela { color: rgba(255,255,255,0.3); }
+
+    .pk-sep { height: 1px; background: rgba(196,168,130,0.2); margin-bottom: 1.25rem; }
+    .pk.hero-pk .pk-sep { background: rgba(255,255,255,0.08); }
+
+    .pk-itens { list-style: none; margin-bottom: 1.75rem; }
+
+    .pk-itens li {
+      font-size: 0.82rem; font-weight: 300; color: var(--warm-gray);
+      padding: 0.35rem 0 0.35rem 1.1rem; position: relative;
+      line-height: 1.4; border-bottom: 1px solid rgba(196,168,130,0.1);
+    }
+
+    .pk.hero-pk .pk-itens li { color: rgba(255,255,255,0.55); border-bottom-color: rgba(255,255,255,0.05); }
+    .pk-itens li::before { content: '—'; position: absolute; left: 0; color: var(--terra); font-size: 0.7rem; }
+
+    .pk-btn {
+      display: block; width: 100%; padding: 0.85rem;
+      text-align: center; border: 1px solid var(--terra);
+      color: var(--terra); font-size: 0.75rem; font-weight: 500;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      text-decoration: none; transition: all var(--transition);
+      background: transparent; cursor: pointer;
+    }
+
+    .pk:not(.hero-pk):hover .pk-btn { background: var(--terra); color: var(--white); }
+    .pk.hero-pk .pk-btn { background: var(--terra); color: var(--white); border-color: var(--terra); }
+
+    .pacotes-rodape {
+      padding: 1.25rem 1.5rem;
+      background: rgba(196,168,130,0.06);
+      border: 1px dashed rgba(196,168,130,0.3);
+      font-size: 0.78rem; font-weight: 300;
+      color: var(--warm-gray); line-height: 2;
+    }
+
+    .pacotes-rodape strong { font-weight: 500; color: var(--charcoal); }
+
+    /* ============================
+       PARA QUEM
+    ============================ */
+    .para-quem {
+      padding: 4rem 5%;
+      background: var(--charcoal);
+    }
+
+    .para-quem-header {
+      display: grid; grid-template-columns: 1fr;
+      gap: 1.5rem; margin-bottom: 2.5rem;
+    }
+
+    .para-quem-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.9rem, 7vw, 3.5rem);
+      font-weight: 400; color: var(--white); line-height: 1.2;
+    }
+
+    .para-quem-title em { font-style: italic; color: var(--gold); }
+
+    .para-quem-sub {
+      font-size: 0.93rem; font-weight: 300;
+      color: rgba(255,255,255,0.4); line-height: 1.8;
+    }
+
+    .profissoes-flow { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+
+    .prof-chip {
+      padding: 0.6rem 1.1rem;
+      border: 1px solid rgba(255,255,255,0.08);
+      font-size: 0.82rem; font-weight: 300;
+      color: rgba(255,255,255,0.55);
+      transition: all var(--transition); cursor: default;
+    }
+
+    .prof-chip:hover { border-color: var(--terra); color: var(--white); background: rgba(184,105,62,0.08); }
+    .prof-chip.destaque { border-color: rgba(196,168,130,0.3); color: rgba(255,255,255,0.75); }
+
+    /* ============================
+       SOBRE — PÉRSIA
+    ============================ */
+    .sobre {
+      padding: 4rem 5%;
+      background: var(--linen);
+    }
+
+    .sobre-visual { margin-bottom: 2.5rem; }
+
+    .sobre-foto-placeholder {
+      aspect-ratio: 4/3;
+      background: linear-gradient(160deg, var(--linen-2) 0%, var(--terra) 60%, var(--bordo) 100%);
+      position: relative; overflow: hidden;
+    }
+
+    .sobre-foto-overlay {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      padding: 2rem;
+      background: linear-gradient(0deg, rgba(30,30,30,0.8) 0%, transparent 100%);
+    }
+
+    .sobre-foto-quote { font-family: var(--font-script); font-size: 1.75rem; color: var(--white); line-height: 1.2; }
+
+    .sobre-foto-detalhe {
+      position: absolute; top: 1.5rem; right: 1.5rem;
+      width: 7px; height: 7px; border-radius: 50%; background: var(--gold);
+    }
+
+    .sobre-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.9rem, 6vw, 3rem);
+      font-weight: 400; color: var(--charcoal);
+      margin-bottom: 1.5rem; line-height: 1.2;
+    }
+
+    .sobre-title em { font-style: italic; color: var(--terra); }
+
+    .sobre-bio {
+      font-size: 0.94rem; font-weight: 300; color: var(--warm-gray);
+      line-height: 1.9; margin-bottom: 2rem;
+    }
+
+    .sobre-bio strong { font-weight: 500; color: var(--charcoal); }
+
+    .sobre-kit {
+      padding: 1.25rem 1.5rem;
+      background: var(--linen-2);
+      border-left: 2px solid var(--terra);
+      margin-bottom: 2rem;
+    }
+
+    .sobre-kit-label {
+      font-size: 0.6rem; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--terra); font-weight: 500; margin-bottom: 0.4rem;
+    }
+
+    .sobre-kit-text { font-size: 0.84rem; font-weight: 300; color: var(--warm-gray); line-height: 1.7; }
+
+    /* ============================
+       CTA FINAL
+    ============================ */
+    .cta-final {
+      padding: 5rem 5%;
+      background: linear-gradient(135deg, var(--terra) 0%, var(--bordo) 100%);
+      text-align: center; position: relative; overflow: hidden;
+    }
+
+    .cta-final::before {
+      content: 'CHIRCOFF';
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: var(--font-serif);
+      font-size: clamp(4rem, 22vw, 18rem);
+      font-weight: 600; color: rgba(255,255,255,0.04);
+      white-space: nowrap; letter-spacing: 0.08em;
+      pointer-events: none; user-select: none;
+    }
+
+    .cta-label {
+      font-size: 0.62rem; letter-spacing: 0.26em; text-transform: uppercase;
+      color: rgba(255,255,255,0.6); font-weight: 500; margin-bottom: 1.25rem;
+    }
+
+    .cta-script {
+      font-family: var(--font-script);
+      font-size: clamp(2.5rem, 10vw, 7rem);
+      color: var(--white); line-height: 1; margin-bottom: 1rem;
+    }
+
+    .cta-sub-serif {
+      font-family: var(--font-serif);
+      font-size: clamp(1.1rem, 3.5vw, 1.8rem);
+      font-weight: 300; color: rgba(255,255,255,0.75);
+      margin-bottom: 2.5rem; font-style: italic;
+    }
+
+    .cta-actions {
+      display: flex; flex-direction: column;
+      gap: 0.75rem; align-items: center;
+      position: relative; z-index: 1;
+    }
+
+    .cta-actions .btn-light,
+    .cta-actions .btn-outline-light {
+      width: 100%; max-width: 320px;
+      justify-content: center;
+    }
+
+    /* ============================
+       TABLET — 640px+
+    ============================ */
+    @media (min-width: 640px) {
+      body { padding-top: 110px; }
+      nav { height: 72px; }
+
+      .announce .announce-dot:not(:first-of-type),
+      .announce p:last-child { display: flex; }
+
+      .hero-dark { padding: 4rem 6%; min-height: 55vw; }
+      .hero-light { padding: 3.5rem 6%; }
+      .hero-cta-group { flex-direction: row; }
+      .hero-cta-group .btn-primary,
+      .hero-cta-group .btn-outline-light { width: auto; }
+
+      .faixa-manifesto { padding: 2rem 6%; flex-direction: row; gap: 2rem; }
+      .faixa-manifesto-divider { display: block; width: 1px; height: 36px; background: rgba(255,255,255,0.28); flex-shrink: 0; }
+
+      .gap-section { padding: 5rem 6%; }
+      .gap-header { grid-template-columns: 1fr 1fr; gap: 3rem; }
+
+      .processo { padding: 5rem 6%; }
+      .processo-header { flex-direction: row; justify-content: space-between; align-items: flex-end; margin-bottom: 4rem; }
+      .processo-header-left { max-width: 400px; }
+
+      .pacotes { padding: 5rem 6%; }
+      .pacotes-header { grid-template-columns: 1fr 1fr; }
+      .pacotes-nota-header { text-align: right; }
+      .pacotes-grid-3 { grid-template-columns: 1fr 1fr; }
+      .pacotes-grid-2 { grid-template-columns: 1fr 1fr; }
+      .pk { border-bottom: none; }
+
+      .para-quem { padding: 5rem 6%; }
+      .para-quem-header { grid-template-columns: 1fr 1fr; gap: 3rem; }
+
+      .sobre { padding: 5rem 6%; }
+      .sobre-foto-placeholder { aspect-ratio: 3/2; }
+
+      .cta-final { padding: 7rem 6%; }
+      .cta-actions { flex-direction: row; justify-content: center; }
+      .cta-actions .btn-light,
+      .cta-actions .btn-outline-light { width: auto; max-width: none; }
+    }
+
+    /* ============================
+       DESKTOP — 1024px+
+    ============================ */
+    @media (min-width: 1024px) {
+      body { padding-top: 110px; }
+
+      .hero {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        min-height: calc(100vh - 110px);
+      }
+
+      .hero-dark { padding: 7% 7% 7% 8%; gap: 0; justify-content: space-between; min-height: auto; }
+      .hero-dark-top { gap: 3rem; }
+      .hero-dark-bottom { gap: 2rem; }
+      .hero-light { padding: 7% 8% 7% 7%; }
+
+      .gap-section { padding: 8rem 8%; }
+      .gap-header { gap: 4rem; margin-bottom: 5rem; }
+      .gap-diagram { grid-template-columns: 1fr auto 1fr; }
+      .gap-bloco-arrow {
+        width: 48px; display: flex; flex-direction: column;
+        align-items: center; justify-content: center;
+        gap: 0.5rem; color: rgba(255,255,255,0.2); font-size: 1.2rem;
+      }
+      .gap-bloco { padding: 2.5rem 2rem; }
+
+      .processo { padding: 8rem 8%; }
+      .processo-header { margin-bottom: 5rem; }
+      .step-item { grid-template-columns: 56px 1fr; gap: 2.5rem; padding-bottom: 3.5rem; }
+      .step-num { width: 56px; height: 56px; }
+
+      .pacotes { padding: 8rem 8%; }
+      .pacotes-grid-3 { grid-template-columns: repeat(3, 1fr); }
+      .pk:hover { transform: scale(1.02); z-index: 2; box-shadow: var(--shadow-hover); }
+
+      .para-quem { padding: 8rem 8%; }
+      .para-quem-header { gap: 4rem; margin-bottom: 4rem; }
+
+      .sobre {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 7rem;
+        padding: 8rem 8%;
+        align-items: center;
+      }
+      .sobre-visual { margin-bottom: 0; }
+      .sobre-foto-placeholder { aspect-ratio: 3/4; }
+
+      .cta-final { padding: 9rem 8%; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- ANNOUNCEMENT BAR -->
+  <div class="announce">
+    <p>Agenda aberta · Belo Horizonte</p>
+    <div class="announce-dot"></div>
+    <p>Sessões de 3h a 12h</p>
+    <div class="announce-dot"></div>
+    <p>Deslocamento incluso na região metropolitana</p>
+  </div>
+
+  <!-- NAVIGATION -->
+  <nav>
+    <a href="index.html" class="nav-logo">CHIRCO<span>FF</span></a>
+    <ul class="nav-links">
+      <li><a href="#gap">O Serviço</a></li>
+      <li><a href="#processo">Como Funciona</a></li>
+      <li><a href="#pacotes">Pacotes</a></li>
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="brand.html">Marca</a></li>
+    </ul>
+    <a href="#cta" class="btn-primary nav-cta-desktop" style="padding:0.65rem 1.4rem;font-size:0.75rem;display:none;">Agendar sessão</a>
+    <button class="nav-hamburger" id="hamburger" onclick="toggleMobileMenu()" aria-label="Abrir menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="nav-mobile-overlay" id="mobileOverlay" onclick="closeMobileMenu()"></div>
+  <div class="nav-mobile-menu" id="mobileMenu">
+    <button class="nav-mobile-close" onclick="closeMobileMenu()">✕</button>
+    <a href="#gap" onclick="closeMobileMenu()">O Serviço</a>
+    <a href="#processo" onclick="closeMobileMenu()">Como Funciona</a>
+    <a href="#pacotes" onclick="closeMobileMenu()">Pacotes</a>
+    <a href="#sobre" onclick="closeMobileMenu()">Sobre</a>
+    <a href="brand.html">Marca</a>
+    <a href="platform.html">Plataforma</a>
+    <a href="#cta" class="btn-primary" onclick="closeMobileMenu()">Agendar sessão</a>
+  </div>
+
+  <!-- ========================
+       HERO
+  ========================= -->
+  <section class="hero">
+
+    <!-- Lado escuro -->
+    <div class="hero-dark">
+      <div class="hero-dark-top">
+        <span class="hero-eyebrow">Documentação Visual Profissional</span>
+        <h1 class="hero-name">CHIRCO<span>FF</span></h1>
+      </div>
+      <div class="hero-dark-bottom">
+        <div class="hero-meta">
+          <span class="hero-meta-item">Belo Horizonte, MG</span>
+          <div class="hero-meta-divider"></div>
+          <span class="hero-meta-item">Desde 2025</span>
+          <div class="hero-meta-divider"></div>
+          <span class="hero-meta-item">iPhone · Drone · Luz natural</span>
+        </div>
+        <div class="hero-cta-group">
+          <a href="#pacotes" class="btn-primary">Ver pacotes</a>
+          <a href="#gap" class="btn-outline-light">Entender o serviço</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Lado claro -->
+    <div class="hero-light">
+      <p class="hero-tagline-script">Sua rotina.<br>Sua presença.</p>
+      <p class="hero-statement">
+        Eu vou até onde você trabalha.<br>
+        Observo. Documento.<br>
+        Entrego <strong>o que você de fato é.</strong>
+      </p>
+      <div class="hero-pills">
+        <span class="hero-pill">Não é ensaio em estúdio</span>
+        <span class="hero-pill">Não é gestão de redes sociais</span>
+        <span class="hero-pill">É presença real no seu ambiente</span>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ========================
+       FAIXA MANIFESTO
+  ========================= -->
+  <div class="faixa-manifesto">
+    <p class="faixa-manifesto-text">Instagram e TikTok não entregam estúdio.</p>
+    <div class="faixa-manifesto-divider"></div>
+    <p class="faixa-manifesto-text">Entregam <em>conexão</em>.</p>
+    <div class="faixa-manifesto-divider"></div>
+    <p class="faixa-manifesto-text">E conexão nasce de ser real.</p>
+  </div>
+
+  <!-- ========================
+       O GAP
+  ========================= -->
+  <section id="gap" class="gap-section">
+    <div class="gap-header">
+      <div>
+        <span class="label-section">O que é Chircoff</span>
+        <h2 class="gap-title">
+          O espaço que<br>
+          ninguém estava<br>
+          <em>preenchendo</em>
+        </h2>
+      </div>
+      <p class="gap-desc">
+        Fotógrafos fazem ensaios estéticos. Social media faz estratégia digital. Mas ninguém vai até o seu ambiente, entende como você trabalha e transforma isso em imagem real.<br><br>
+        Chircoff ocupa esse território — e o faz de forma profissional, intencional e autêntica.
+      </p>
+    </div>
+
+    <div class="gap-diagram">
+      <div class="gap-bloco mercado">
+        <p class="gap-bloco-label">Fotografia tradicional</p>
+        <h3 class="gap-bloco-title">Estúdio & Ensaio</h3>
+        <ul class="gap-bloco-lista">
+          <li>Ambiente artificial, controlado</li>
+          <li>Poses produzidas</li>
+          <li>Resultado bonito, pouco real</li>
+          <li>Sem conexão com o trabalho</li>
+          <li>Não vai até o cliente</li>
+        </ul>
+      </div>
+      <div class="gap-bloco-arrow">
+        <span>→</span>
+        <span style="font-size:0.6rem;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.15);writing-mode:vertical-rl;">GAP</span>
+        <span>←</span>
+      </div>
+      <div class="gap-bloco chircoff">
+        <p class="gap-bloco-label">Chircoff</p>
+        <h3 class="gap-bloco-title">Documentação Real</h3>
+        <ul class="gap-bloco-lista">
+          <li>Ambiente real de trabalho</li>
+          <li>Naturalidade como método</li>
+          <li>Conexão e autenticidade</li>
+          <li>Curadoria e entrega estratégica</li>
+          <li>Presença total no seu espaço</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================
+       COMO FUNCIONA
+  ========================= -->
+  <section id="processo" class="processo">
+    <div class="processo-header">
+      <div class="processo-header-left">
+        <span class="label-section">O processo</span>
+        <p class="processo-script">Como funciona</p>
+        <h2 class="title-section">Cada sessão Chircoff<br>segue esta estrutura</h2>
+      </div>
+      <p class="desc-section" style="max-width:380px;text-align:right;">
+        O tempo de cada etapa é proporcional ao pacote contratado. Nada é improvisado — cada sessão é planejada com antecedência.
+      </p>
+    </div>
+
+    <div class="processo-steps">
+      <div class="step-item">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <p class="step-eyebrow">Antes da sessão</p>
+          <h3 class="step-title">Alinhamento e Briefing</h3>
+          <p class="step-desc">Entendemos juntos sua profissão, ambiente e rotina. Pacotes premium incluem reunião prévia. Nos demais, o alinhamento acontece no início da sessão — mas sempre acontece.</p>
+          <span class="step-tempo">Pacotes com briefing prévio: 60–90min de reunião</span>
+        </div>
+      </div>
+
+      <div class="step-item">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <p class="step-eyebrow">Início da sessão</p>
+          <h3 class="step-title">Ambientação do Espaço</h3>
+          <p class="step-desc">Quando contratado: reorganizo visualmente o seu espaço real — consultório, escritório, ateliê ou home office. Defino cenários, ajusto composição. Sem precisar de estúdio.</p>
+          <span class="step-tempo">Pacotes com ambientação: 45–60min no espaço</span>
+        </div>
+      </div>
+
+      <div class="step-item">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <p class="step-eyebrow">Núcleo da sessão</p>
+          <h3 class="step-title">Captura da Rotina Profissional</h3>
+          <p class="step-desc">Documento você trabalhando: em ação, com ferramentas, em retratos naturais e nos detalhes do ambiente. O bloco principal — o coração de cada sessão.</p>
+          <span class="step-tempo">Ocupa a maior parte do tempo contratado</span>
+        </div>
+      </div>
+
+      <div class="step-item">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <p class="step-eyebrow">Pós-sessão</p>
+          <h3 class="step-title">Curadoria e Entrega</h3>
+          <p class="step-desc">Não entrego tudo que fotografei. Seleciono, faço tratamento básico de cor e entrego um banco de imagens curado via Google Drive. Pronto para usar nas redes.</p>
+          <span class="step-tempo">Entrega em 7–15 dias úteis conforme o pacote</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================
+       PACOTES
+  ========================= -->
+  <section id="pacotes" class="pacotes">
+    <div class="pacotes-header">
+      <div>
+        <span class="label-section">Pacotes</span>
+        <h2 class="title-section">Escolha sua sessão</h2>
+      </div>
+      <p class="pacotes-nota-header">
+        Todos os pacotes incluem deslocamento dentro de BH e região metropolitana. Pagamento em 2x: 50% para reservar a data, 50% na entrega.
+      </p>
+    </div>
+
+    <!-- Linha 1: 3 pacotes -->
+    <div class="pacotes-grid-3">
+      <div class="pk">
+        <p class="pk-name">Primeiro Registro</p>
+        <p class="pk-duracao">3 horas · Sem ambientação</p>
+        <p class="pk-preco">R$ 950</p>
+        <p class="pk-parcela">ou 2× sem juros no cartão</p>
+        <div class="pk-sep"></div>
+        <ul class="pk-itens">
+          <li>Alinhamento inicial no local (20min)</li>
+          <li>Captura da rotina profissional</li>
+          <li>Retratos naturais no ambiente</li>
+          <li>Registro de detalhes e respiro</li>
+          <li>Curadoria pós-sessão</li>
+          <li>40–55 fotos entregues</li>
+          <li>Prazo: 7 dias úteis</li>
+        </ul>
+        <a href="#cta" class="pk-btn">Contratar</a>
+      </div>
+
+      <div class="pk hero-pk">
+        <div class="pk-tag">Mais escolhido</div>
+        <p class="pk-name">A Rotina</p>
+        <p class="pk-duracao">5 horas · Sem ambientação</p>
+        <p class="pk-preco">R$ 1.550</p>
+        <p class="pk-parcela">ou 2× sem juros no cartão</p>
+        <div class="pk-sep"></div>
+        <ul class="pk-itens">
+          <li>Alinhamento inicial no local (20min)</li>
+          <li>Captura ampla — diferentes momentos</li>
+          <li>Retratos em diferentes pontos</li>
+          <li>Registro detalhado de ferramentas</li>
+          <li>Curadoria pós-sessão</li>
+          <li>65–85 fotos entregues</li>
+          <li>Prazo: 10 dias úteis</li>
+        </ul>
+        <a href="#cta" class="pk-btn">Contratar</a>
+      </div>
+
+      <div class="pk">
+        <p class="pk-name">O Espaço</p>
+        <p class="pk-duracao">5 horas · Com ambientação</p>
+        <p class="pk-preco">R$ 1.950</p>
+        <p class="pk-parcela">ou 2× sem juros no cartão</p>
+        <div class="pk-sep"></div>
+        <ul class="pk-itens">
+          <li>Ambientação visual do espaço (60min)</li>
+          <li>Reorganização e pontos de captura</li>
+          <li>Captura da rotina profissional</li>
+          <li>Retratos em múltiplos ângulos</li>
+          <li>Curadoria pós-sessão</li>
+          <li>65–85 fotos entregues</li>
+          <li>Prazo: 10 dias úteis</li>
+        </ul>
+        <a href="#cta" class="pk-btn">Contratar</a>
+      </div>
+    </div>
+
+    <!-- Linha 2: 2 pacotes longos -->
+    <div class="pacotes-grid-2">
+      <div class="pk">
+        <p class="pk-name">Um Dia</p>
+        <p class="pk-duracao">8 horas · Com ambientação · Material para 3–4 meses</p>
+        <p class="pk-preco">R$ 2.800</p>
+        <p class="pk-parcela">ou 2× sem juros no cartão</p>
+        <div class="pk-sep"></div>
+        <ul class="pk-itens">
+          <li>Ambientação completa (60min)</li>
+          <li>Cobertura de início ao meio do dia</li>
+          <li>Captura extensa — diferentes fases</li>
+          <li>Retratos em múltiplos contextos</li>
+          <li>Curadoria pós-sessão</li>
+          <li>130–160 fotos entregues</li>
+          <li>Prazo: 12 dias úteis</li>
+        </ul>
+        <a href="#cta" class="pk-btn">Contratar</a>
+      </div>
+
+      <div class="pk">
+        <p class="pk-name">A Jornada</p>
+        <p class="pk-duracao">12 horas · Com ambientação · Diária completa</p>
+        <p class="pk-preco">R$ 3.600</p>
+        <p class="pk-parcela">ou 2× sem juros no cartão</p>
+        <div class="pk-sep"></div>
+        <ul class="pk-itens">
+          <li>Ambientação completa (60min)</li>
+          <li>Documentação do início ao fim do dia</li>
+          <li>Captura em diferentes ambientes</li>
+          <li>Variação de luz ao longo do dia</li>
+          <li>Curadoria pós-sessão</li>
+          <li>180–240 fotos entregues</li>
+          <li>Prazo: 15 dias úteis</li>
+        </ul>
+        <a href="#cta" class="pk-btn">Contratar</a>
+      </div>
+    </div>
+
+    <div class="pacotes-rodape">
+      <strong>Múltiplos dias:</strong> 2 dias = 10% de desconto · 3 dias ou mais = 15% &nbsp;|&nbsp;
+      <strong>Fora de BH:</strong> R$200/dia até 150km · Maior distância a combinar &nbsp;|&nbsp;
+      <strong>Não incluso:</strong> edição avançada, legendas, vídeos/Reels, fotos não selecionadas
+    </div>
+  </section>
+
+  <!-- ========================
+       PARA QUEM
+  ========================= -->
+  <section id="para-quem" class="para-quem">
+    <div class="para-quem-header">
+      <h2 class="para-quem-title">
+        Para profissionais que<br>
+        precisam aparecer<br>
+        <em>de verdade</em>
+      </h2>
+      <p class="para-quem-sub">
+        Qualquer profissional que precise de presença visual autêntica. Com foco especial em autônomos e profissionais liberais que vivem da sua imagem.
+      </p>
+    </div>
+    <div class="profissoes-flow">
+      <span class="prof-chip destaque">Psicólogas</span>
+      <span class="prof-chip destaque">Dentistas</span>
+      <span class="prof-chip">Arquitetas</span>
+      <span class="prof-chip destaque">Personal trainers</span>
+      <span class="prof-chip">Nutricionistas</span>
+      <span class="prof-chip">Advogadas</span>
+      <span class="prof-chip destaque">Esteticistas</span>
+      <span class="prof-chip">Consultoras</span>
+      <span class="prof-chip">Médicas</span>
+      <span class="prof-chip destaque">Designers</span>
+      <span class="prof-chip">Coaches</span>
+      <span class="prof-chip">Terapeutas</span>
+      <span class="prof-chip">Fisioterapeutas</span>
+      <span class="prof-chip">Professoras</span>
+      <span class="prof-chip destaque">Fonoaudiólogas</span>
+      <span class="prof-chip">Engenheiras</span>
+    </div>
+  </section>
+
+  <!-- ========================
+       SOBRE
+  ========================= -->
+  <section id="sobre" class="sobre">
+    <div class="sobre-visual">
+      <div class="sobre-foto-placeholder">
+        <div class="sobre-foto-detalhe"></div>
+        <div class="sobre-foto-overlay">
+          <p class="sobre-foto-quote">Documentar o trabalho real de alguém exige presença.</p>
+        </div>
+      </div>
+    </div>
+    <div class="sobre-content">
+      <span class="label-section">Sobre</span>
+      <h2 class="sobre-title">Pérsia<br><em>Chircoff</em></h2>
+      <p class="sobre-bio">
+        Chircoff nasceu de uma percepção clara: existe um espaço que a fotografia tradicional e o marketing digital não preenchem.
+        <br><br>
+        <strong>A documentação real e autêntica do trabalho cotidiano de um profissional.</strong>
+        <br><br>
+        Com iPhone, iluminação portátil e drone — e sem a artificialidade do estúdio — vou ao seu espaço, observo como você trabalha e registro o que realmente importa. O resultado são imagens que comunicam competência e conexão, não performance.
+      </p>
+      <div class="sobre-kit">
+        <p class="sobre-kit-label">Kit de trabalho</p>
+        <p class="sobre-kit-text">iPhone com câmera profissional · Iluminação portátil · Drone · Olhar treinado para rotina profissional</p>
+      </div>
+      <a href="#cta" class="btn-primary">Agendar minha sessão</a>
+    </div>
+  </section>
+
+  <!-- ========================
+       CTA FINAL
+  ========================= -->
+  <section id="cta" class="cta-final">
+    <p class="cta-label">Vamos começar</p>
+    <p class="cta-script">Pronta para aparecer<br>de verdade?</p>
+    <p class="cta-sub-serif">Entre em contato para verificar disponibilidade e reservar sua data.</p>
+    <div class="cta-actions">
+      <a href="https://wa.me/55SEUNUMERO" class="btn-light">Falar no WhatsApp</a>
+      <a href="https://instagram.com/chircoff" class="btn-outline-light">Ver no Instagram</a>
+    </div>
+  </section>
+
+  <script>
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobileMenu');
+      const overlay = document.getElementById('mobileOverlay');
+      const btn = document.getElementById('hamburger');
+      menu.classList.toggle('open');
+      overlay.classList.toggle('open');
+      btn.classList.toggle('open');
+      document.body.style.overflow = menu.classList.contains('open') ? 'hidden' : '';
+    }
+    function closeMobileMenu() {
+      document.getElementById('mobileMenu').classList.remove('open');
+      document.getElementById('mobileOverlay').classList.remove('open');
+      document.getElementById('hamburger').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    // Show desktop CTA on wide screens
+    function updateNavCta() {
+      const cta = document.querySelector('.nav-cta-desktop');
+      if (cta) cta.style.display = window.innerWidth >= 1024 ? 'inline-flex' : 'none';
+    }
+    window.addEventListener('resize', updateNavCta);
+    updateNavCta();
+  </script>
+
+  <!-- FOOTER -->
+  <footer>
+    <p class="footer-logo">CHIRCO<span>FF</span></p>
+    <p class="footer-text">Documentação visual da prática profissional</p>
+    <p class="footer-location">Belo Horizonte, MG · 2025</p>
+  </footer>
+
+</body>
+</html>

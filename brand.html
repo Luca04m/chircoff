@@ -1,0 +1,1629 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chircoff — Manual de Marca</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=Pinyon+Script&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="shared.css">
+  <style>
+    /* ============================
+       BRAND PAGE — HERO
+    ============================ */
+    .brand-hero {
+      min-height: 55vh;
+      background: var(--charcoal);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: flex-end;
+      padding: 10% 8% 6%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .brand-hero::before {
+      content: 'CHIRCOFF';
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: var(--font-serif);
+      font-size: clamp(5rem, 14vw, 14rem);
+      font-weight: 600;
+      color: rgba(255,255,255,0.03);
+      white-space: nowrap;
+      letter-spacing: 0.08em;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .brand-hero-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 500;
+      margin-bottom: 1.2rem;
+    }
+
+    .brand-hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2.5rem, 5vw, 5rem);
+      font-weight: 400;
+      color: var(--white);
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+    }
+
+    .brand-hero-title em {
+      font-style: italic;
+      color: var(--terra);
+    }
+
+    .brand-hero-sub {
+      font-size: 0.95rem;
+      font-weight: 300;
+      color: var(--warm-gray);
+      max-width: 480px;
+      line-height: 1.75;
+    }
+
+    /* ============================
+       BRAND NAV (índice lateral)
+    ============================ */
+    .brand-layout {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      min-height: 100vh;
+    }
+
+    .brand-sidebar {
+      position: sticky;
+      top: 80px;
+      height: calc(100vh - 80px);
+      overflow-y: auto;
+      background: var(--linen-2);
+      padding: 3rem 1.5rem;
+      border-right: 1px solid rgba(196,168,130,0.2);
+    }
+
+    .brand-sidebar-title {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--warm-gray);
+      margin-bottom: 1.5rem;
+      font-weight: 500;
+    }
+
+    .brand-nav {
+      list-style: none;
+    }
+
+    .brand-nav li { margin-bottom: 0.25rem; }
+
+    .brand-nav a {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 400;
+      color: var(--warm-gray);
+      text-decoration: none;
+      padding: 0.5rem 0.75rem;
+      border-radius: 2px;
+      transition: all var(--transition);
+      border-left: 2px solid transparent;
+    }
+
+    .brand-nav a:hover {
+      color: var(--terra);
+      background: rgba(194,122,90,0.06);
+      border-left-color: var(--terra);
+    }
+
+    .brand-nav .nav-section {
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 500;
+      padding: 1.5rem 0.75rem 0.5rem;
+    }
+
+    /* ============================
+       BRAND CONTENT
+    ============================ */
+    .brand-content {
+      padding: 5rem 7% 8%;
+    }
+
+    .brand-section {
+      margin-bottom: 6rem;
+      padding-bottom: 6rem;
+      border-bottom: 1px solid rgba(196,168,130,0.2);
+    }
+
+    .brand-section:last-child {
+      border-bottom: none;
+    }
+
+    .brand-section-num {
+      font-family: var(--font-serif);
+      font-size: 4rem;
+      font-weight: 400;
+      color: var(--terra);
+      opacity: 0.2;
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+
+    .brand-section-title {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      font-weight: 400;
+      color: var(--charcoal);
+      margin-bottom: 0.75rem;
+    }
+
+    .brand-section-desc {
+      font-size: 0.95rem;
+      font-weight: 300;
+      color: var(--warm-gray);
+      max-width: 600px;
+      line-height: 1.8;
+      margin-bottom: 3rem;
+    }
+
+    /* ============================
+       01 — NOME E LOGOTIPO
+    ============================ */
+    .logo-display-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .logo-display {
+      padding: 3.5rem 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 3px;
+    }
+
+    .logo-display.bg-linen { background: var(--linen-2); }
+    .logo-display.bg-dark  { background: var(--charcoal); }
+    .logo-display.bg-terra { background: var(--terra); }
+    .logo-display.bg-white { background: var(--white); border: 1px solid rgba(196,168,130,0.3); }
+
+    .logo-text {
+      font-family: var(--font-serif);
+      font-size: 2.5rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+    }
+
+    .logo-text.dark   { color: var(--charcoal); }
+    .logo-text.dark span { color: var(--terra); }
+    .logo-text.light  { color: var(--white); }
+    .logo-text.light span { color: var(--gold); }
+    .logo-text.terra  { color: var(--white); }
+    .logo-text.terra span { color: rgba(255,255,255,0.6); }
+
+    .logo-rules {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+
+    .logo-rule {
+      padding: 1.5rem;
+      background: var(--linen-2);
+    }
+
+    .logo-rule-title {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--charcoal);
+      margin-bottom: 0.5rem;
+    }
+
+    .logo-rule-text {
+      font-size: 0.85rem;
+      font-weight: 300;
+      color: var(--warm-gray);
+      line-height: 1.6;
+    }
+
+    .logo-rule.proibido .logo-rule-title { color: #C05050; }
+
+    /* ============================
+       02 — PALETA DE CORES
+    ============================ */
+    .cores-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 1rem;
+      margin-bottom: 3rem;
+    }
+
+    .cor-card {
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .cor-swatch {
+      height: 120px;
+      width: 100%;
+    }
+
+    .cor-info {
+      padding: 1rem;
+      background: var(--white);
+      border: 1px solid rgba(196,168,130,0.2);
+      border-top: none;
+    }
+
+    .cor-nome {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--charcoal);
+      margin-bottom: 0.25rem;
+    }
+
+    .cor-hex {
+      font-size: 0.72rem;
+      font-weight: 400;
+      color: var(--warm-gray);
+      font-family: 'Courier New', monospace;
+      margin-bottom: 0.5rem;
+    }
+
+    .cor-uso {
+      font-size: 0.72rem;
+      font-weight: 300;
+      color: var(--warm-gray);
+      line-height: 1.5;
+    }
+
+    .cores-combinacoes {
+      margin-top: 2rem;
+    }
+
+    .cores-comb-title {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--charcoal);
+      margin-bottom: 1.5rem;
+    }
+
+    .comb-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+
+    .comb-card {
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .comb-preview {
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-size: 1.1rem;
+      letter-spacing: 0.1em;
+    }
+
+    .comb-label {
+      padding: 0.75rem 1rem;
+      background: var(--linen-2);
+      font-size: 0.72rem;
+      color: var(--warm-gray);
+      font-weight: 300;
+    }
+
+    /* ============================
+       03 — TIPOGRAFIA
+    ============================ */
+    .tipo-showcase {
+      background: var(--white);
+      border: 1px solid rgba(196,168,130,0.2);
+      padding: 3rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .tipo-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--terra);
+      font-weight: 500;
+      margin-bottom: 1rem;
+    }
+
+    .tipo-exemplo-serif {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      font-weight: 400;
+      color: var(--charcoal);
+      line-height: 1.15;
+      margin-bottom: 0.75rem;
+    }
+
+    .tipo-exemplo-serif-italic {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 3vw, 2.5rem);
+      font-weight: 400;
+      font-style: italic;
+      color: var(--terra);
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+    }
+
+    .tipo-exemplo-sans {
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      font-weight: 300;
+      color: var(--warm-gray);
+      line-height: 1.75;
+    }
+
+    .tipo-meta {
+      display: flex;
+      gap: 2rem;
+      margin-top: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(196,168,130,0.2);
+      flex-wrap: wrap;
+    }
+
+    .tipo-meta-item {
+      font-size: 0.72rem;
+      color: var(--warm-gray);
+      font-weight: 300;
+    }
+
+    .tipo-meta-item strong {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--charcoal);
+      margin-bottom: 0.2rem;
+    }
+
+    .tipo-hierarquia {
+      margin-top: 2rem;
+    }
+
+    .tipo-hier-item {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      align-items: baseline;
+      padding: 1rem 0;
+      border-bottom: 1px solid rgba(196,168,130,0.15);
+      gap: 2rem;
+    }
+
+    .tipo-hier-label {
+      font-size: 0.68rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--warm-gray);
+      font-weight: 500;
+    }
+
+    /* ============================
+       04 — ELEMENTOS GRÁFICOS
+    ============================ */
+    .elementos-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .elemento-card {
+      background: var(--white);
+      border: 1px solid rgba(196,168,130,0.2);
+      padding: 2.5rem 2rem;
+      text-align: center;
+    }
+
+    .elemento-preview {
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .elemento-nome {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--charcoal);
+      margin-bottom: 0.4rem;
+    }
+
+    .elemento-desc {
+      font-size: 0.77rem;
+      font-weight: 300;
+      color: var(--warm-gray);
+      line-height: 1.6;
+    }
+
+    .el-linha {
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--terra), transparent);
+    }
+
+    .el-barra {
+      width: 3px;
+      height: 60px;
+      background: linear-gradient(180deg, var(--terra), var(--bordo));
+    }
+
+    .el-ponto {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+
+    .el-cantos {
+      width: 60px;
+      height: 50px;
+      position: relative;
+    }
+
+    .el-cantos::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 20px; height: 20px;
+      border-top: 2px solid var(--terra);
+      border-left: 2px solid var(--terra);
+    }
+
+    .el-cantos::after {
+      content: '';
+      position: absolute;
+      bottom: 0; right: 0;
+      width: 20px; height: 20px;
+      border-bottom: 2px solid var(--terra);
+      border-right: 2px solid var(--terra);
+    }
+
+    .el-borda {
+      width: 60px;
+      height: 50px;
+      border-top: 2px solid var(--terra);
+    }
+
+    /* ============================
+       05 — TOM DE VOZ
+    ============================ */
+    .tom-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .tom-card {
+      padding: 2rem;
+    }
+
+    .tom-card.positivo {
+      background: rgba(194,122,90,0.06);
+      border-left: 3px solid var(--terra);
+    }
+
+    .tom-card.negativo {
+      background: rgba(42,42,42,0.04);
+      border-left: 3px solid rgba(42,42,42,0.2);
+    }
+
+    .tom-card-title {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--charcoal);
+      margin-bottom: 1rem;
+    }
+
+    .tom-card.negativo .tom-card-title { color: var(--warm-gray); }
+
+    .tom-lista {
+      list-style: none;
+    }
+
+    .tom-lista li {
+      font-size: 0.88rem;
+      font-weight: 300;
+      color: var(--warm-gray);
+      padding: 0.35rem 0 0.35rem 1.2rem;
+      position: relative;
+      line-height: 1.5;
+    }
+
+    .tom-card.positivo .tom-lista li::before {
+      content: '+';
+      position: absolute; left: 0;
+      color: var(--terra);
+      font-weight: 500;
+    }
+
+    .tom-card.negativo .tom-lista li::before {
+      content: '×';
+      position: absolute; left: 0;
+      color: rgba(42,42,42,0.3);
+    }
+
+    .exemplos-title {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--charcoal);
+      margin-bottom: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .exemplo-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+
+    .exemplo-card {
+      padding: 1.5rem;
+      background: var(--linen-2);
+    }
+
+    .exemplo-label {
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+
+    .exemplo-label.ruim { color: rgba(192,80,80,0.8); }
+    .exemplo-label.bom  { color: var(--terra); }
+
+    .exemplo-text {
+      font-size: 0.9rem;
+      font-weight: 300;
+      color: var(--charcoal);
+      line-height: 1.65;
+      font-style: italic;
+    }
+
+    /* ============================
+       06 — PERSONALIDADE
+    ============================ */
+    .personalidade-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin-bottom: 3rem;
+    }
+
+    .personalidade-card {
+      padding: 2rem 1.5rem;
+      background: var(--linen-2);
+      text-align: center;
+    }
+
+    .personalidade-icon {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      font-style: italic;
+      color: var(--terra);
+      margin-bottom: 1rem;
+    }
+
+    .personalidade-nome {
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--charcoal);
+      margin-bottom: 0.5rem;
+    }
+
+    .personalidade-desc {
+      font-size: 0.8rem;
+      font-weight: 300;
+      color: var(--warm-gray);
+      line-height: 1.6;
+    }
+
+    /* ============================
+       07 — APLICAÇÕES
+    ============================ */
+    .aplicacoes-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+
+    .aplicacao-card {
+      border: 1px solid rgba(196,168,130,0.2);
+      overflow: hidden;
+    }
+
+    .aplicacao-header {
+      padding: 1.2rem 1.5rem;
+      background: var(--charcoal);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .aplicacao-titulo {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--white);
+    }
+
+    .aplicacao-badge {
+      font-size: 0.62rem;
+      padding: 0.2rem 0.6rem;
+      background: rgba(196,168,130,0.2);
+      color: var(--gold);
+      border-radius: 20px;
+    }
+
+    .aplicacao-body {
+      padding: 2rem;
+      background: var(--white);
+    }
+
+    /* Instagram bio mockup */
+    .insta-mockup {
+      max-width: 280px;
+      margin: 0 auto;
+    }
+
+    .insta-avatar {
+      width: 64px; height: 64px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--terra), var(--bordo));
+      margin-bottom: 0.75rem;
+    }
+
+    .insta-nome {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--charcoal);
+      margin-bottom: 0.1rem;
+    }
+
+    .insta-handle {
+      font-size: 0.78rem;
+      color: var(--warm-gray);
+      margin-bottom: 0.75rem;
+    }
+
+    .insta-bio {
+      font-size: 0.83rem;
+      color: var(--charcoal);
+      line-height: 1.65;
+      margin-bottom: 0.5rem;
+    }
+
+    .insta-link {
+      font-size: 0.8rem;
+      color: #3B6FD0;
+      text-decoration: none;
+    }
+
+    /* WhatsApp status mockup */
+    .wa-mockup {
+      background: #f0f0f0;
+      border-radius: 8px;
+      padding: 1rem;
+      max-width: 320px;
+    }
+
+    .wa-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid rgba(0,0,0,0.1);
+    }
+
+    .wa-avatar {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--terra), var(--bordo));
+      flex-shrink: 0;
+    }
+
+    .wa-nome-wrap strong {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--charcoal);
+    }
+
+    .wa-nome-wrap span {
+      font-size: 0.75rem;
+      color: var(--warm-gray);
+    }
+
+    .wa-status {
+      font-size: 0.83rem;
+      color: #444;
+      line-height: 1.6;
+    }
+
+    /* Proposta comercial */
+    .proposta-mockup {
+      border: 1px solid rgba(196,168,130,0.3);
+      overflow: hidden;
+    }
+
+    .proposta-header {
+      padding: 2rem 2.5rem;
+      background: var(--charcoal);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    .proposta-logo {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      letter-spacing: 0.1em;
+      color: var(--white);
+    }
+
+    .proposta-logo span { color: var(--terra); }
+
+    .proposta-data {
+      font-size: 0.75rem;
+      color: var(--warm-gray);
+      font-weight: 300;
+    }
+
+    .proposta-body {
+      padding: 2rem 2.5rem;
+      background: var(--linen-2);
+    }
+
+    .proposta-para {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--warm-gray);
+      margin-bottom: 0.3rem;
+    }
+
+    .proposta-cliente {
+      font-family: var(--font-serif);
+      font-size: 1.3rem;
+      font-weight: 400;
+      color: var(--charcoal);
+      margin-bottom: 0.75rem;
+    }
+
+    .proposta-assunto {
+      font-size: 0.85rem;
+      font-weight: 300;
+      color: var(--warm-gray);
+      padding: 0.75rem 1rem;
+      background: rgba(194,122,90,0.08);
+      border-left: 2px solid var(--terra);
+    }
+
+    /* Assinatura email */
+    .assinatura-mockup {
+      padding: 1.5rem;
+      background: var(--linen-2);
+      border-left: 3px solid var(--terra);
+    }
+
+    .assinatura-nome {
+      font-family: var(--font-serif);
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: var(--charcoal);
+    }
+
+    .assinatura-cargo {
+      font-size: 0.78rem;
+      font-weight: 300;
+      color: var(--terra);
+      margin-bottom: 0.75rem;
+    }
+
+    .assinatura-linha {
+      width: 30px;
+      height: 1px;
+      background: var(--gold);
+      margin-bottom: 0.75rem;
+    }
+
+    .assinatura-contato {
+      font-size: 0.78rem;
+      font-weight: 300;
+      color: var(--warm-gray);
+      line-height: 1.8;
+    }
+
+    .assinatura-brand {
+      font-family: var(--font-serif);
+      font-size: 0.9rem;
+      letter-spacing: 0.08em;
+      color: var(--charcoal);
+      margin-top: 0.5rem;
+    }
+
+    .assinatura-brand span { color: var(--terra); }
+
+    /* ============================
+       08 — O QUE NÃO FAZER
+    ============================ */
+    .proibicoes-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+
+    .proibicao-card {
+      padding: 1.5rem;
+      background: var(--linen-2);
+      border-left: 3px solid rgba(192,80,80,0.4);
+    }
+
+    .proibicao-num {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      color: rgba(192,80,80,0.3);
+      margin-bottom: 0.5rem;
+      line-height: 1;
+    }
+
+    .proibicao-title {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--charcoal);
+      margin-bottom: 0.35rem;
+    }
+
+    .proibicao-desc {
+      font-size: 0.8rem;
+      font-weight: 300;
+      color: var(--warm-gray);
+      line-height: 1.6;
+    }
+
+    /* ============================
+       RESPONSIVE
+    ============================ */
+    @media (max-width: 1024px) {
+      .brand-layout { grid-template-columns: 1fr; }
+      .brand-sidebar { display: none; }
+      .cores-grid { grid-template-columns: repeat(3, 1fr); }
+      .personalidade-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 768px) {
+      .brand-content { padding: 3rem 5%; }
+      .logo-display-grid,
+      .logo-rules,
+      .tom-grid,
+      .comb-grid,
+      .exemplo-grid,
+      .aplicacoes-grid,
+      .proibicoes-grid,
+      .elementos-grid { grid-template-columns: 1fr; }
+      .cores-grid { grid-template-columns: repeat(2, 1fr); }
+      .tipo-hier-item { grid-template-columns: 1fr; gap: 0.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+  <nav>
+    <a href="index.html" class="nav-logo">CHIRCO<span>FF</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html#diferencial">O Serviço</a></li>
+      <li><a href="index.html#como-funciona">Como Funciona</a></li>
+      <li><a href="index.html#servicos">Pacotes</a></li>
+      <li><a href="index.html#sobre">Sobre</a></li>
+      <li><a href="brand.html" class="active">Marca</a></li>
+    </ul>
+    <a href="index.html#contato" class="btn-primary nav-cta">Agendar sessão</a>
+  </nav>
+
+  <!-- HERO DA PÁGINA DE MARCA -->
+  <section class="brand-hero">
+    <p class="brand-hero-label">Identidade de Marca · Design Guide</p>
+    <h1 class="brand-hero-title">
+      Manual de<br><em>Marca Chircoff</em>
+    </h1>
+    <p class="brand-hero-sub">
+      Diretrizes completas de identidade visual, tom de voz,
+      personalidade e aplicações da marca Chircoff.
+      Versão 1.0 · 2025
+    </p>
+  </section>
+
+  <!-- LAYOUT: SIDEBAR + CONTEÚDO -->
+  <div class="brand-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="brand-sidebar">
+      <p class="brand-sidebar-title">Índice</p>
+      <ul class="brand-nav">
+        <li class="nav-section">Identidade</li>
+        <li><a href="#nome-logo">01 · Nome e Logotipo</a></li>
+        <li><a href="#cores">02 · Paleta de Cores</a></li>
+        <li><a href="#tipografia">03 · Tipografia</a></li>
+        <li><a href="#elementos">04 · Elementos Gráficos</a></li>
+
+        <li class="nav-section">Comunicação</li>
+        <li><a href="#personalidade">05 · Personalidade</a></li>
+        <li><a href="#tom">06 · Tom de Voz</a></li>
+
+        <li class="nav-section">Aplicações</li>
+        <li><a href="#aplicacoes">07 · Aplicações</a></li>
+        <li><a href="#nao-fazer">08 · O que Não Fazer</a></li>
+      </ul>
+    </aside>
+
+    <!-- CONTEÚDO -->
+    <main class="brand-content">
+
+      <!-- ========================
+           01 — NOME E LOGOTIPO
+      ========================= -->
+      <section class="brand-section" id="nome-logo">
+        <div class="brand-section-num">01</div>
+        <h2 class="brand-section-title">Nome e Logotipo</h2>
+        <p class="brand-section-desc">
+          Chircoff é um sobrenome transformado em marca. Carrega autoridade sem ser corporativo, é único no mercado e comunica identidade pessoal — essencial para um serviço que vende presença autêntica.
+        </p>
+
+        <!-- Displays do logo -->
+        <div class="logo-display-grid">
+          <div class="logo-display bg-linen">
+            <p class="logo-text dark">CHIRCO<span>FF</span></p>
+          </div>
+          <div class="logo-display bg-dark">
+            <p class="logo-text light">CHIRCO<span>FF</span></p>
+          </div>
+          <div class="logo-display bg-terra">
+            <p class="logo-text terra">CHIRCO<span>FF</span></p>
+          </div>
+          <div class="logo-display bg-white">
+            <p class="logo-text dark">CHIRCO<span>FF</span></p>
+          </div>
+        </div>
+
+        <!-- Regras de uso -->
+        <div class="logo-rules">
+          <div class="logo-rule">
+            <p class="logo-rule-title">Grafia</p>
+            <p class="logo-rule-text">Sempre em letras maiúsculas: <strong>CHIRCOFF</strong>. Nunca "Chircoff" ou "chircoff" em contexto de logotipo.</p>
+          </div>
+          <div class="logo-rule">
+            <p class="logo-rule-title">Cor de destaque</p>
+            <p class="logo-rule-text">As letras <strong>FF</strong> finais recebem a cor terracota (#C27A5A) em fundos claros, ou dourada (#C4A882) em fundos escuros.</p>
+          </div>
+          <div class="logo-rule">
+            <p class="logo-rule-title">Espaçamento</p>
+            <p class="logo-rule-text">Letter-spacing mínimo de 0.1em. Nunca comprimir as letras. A leveza do espaço é parte da identidade.</p>
+          </div>
+          <div class="logo-rule proibido">
+            <p class="logo-rule-title">Não fazer</p>
+            <p class="logo-rule-text">Não adicionar elementos gráficos ao logotipo. Não inclinar. Não aplicar sombras ou efeitos.</p>
+          </div>
+          <div class="logo-rule proibido">
+            <p class="logo-rule-title">Não fazer</p>
+            <p class="logo-rule-text">Não usar fontes diferentes da Playfair Display no logotipo. A fonte é parte inseparável da identidade.</p>
+          </div>
+          <div class="logo-rule">
+            <p class="logo-rule-title">Tagline</p>
+            <p class="logo-rule-text">Tagline oficial: <em>"Sua rotina. Sua presença."</em> — usar sempre em DM Sans, peso 300, sem caixa alta.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================
+           02 — PALETA DE CORES
+      ========================= -->
+      <section class="brand-section" id="cores">
+        <div class="brand-section-num">02</div>
+        <h2 class="brand-section-title">Paleta de Cores</h2>
+        <p class="brand-section-desc">
+          Uma paleta quente, feminina e contemporânea. Inspirada em pele, terra, vinho e ouro — materiais naturais que remetem a autenticidade, calor e sofisticação sem artificialidade.
+        </p>
+
+        <div class="cores-grid">
+          <div class="cor-card">
+            <div class="cor-swatch" style="background:#FAF7F2;border:1px solid #E8E2D8;"></div>
+            <div class="cor-info">
+              <p class="cor-nome">Linen</p>
+              <p class="cor-hex">#FAF7F2</p>
+              <p class="cor-uso">Fundo principal, backgrounds de seção</p>
+            </div>
+          </div>
+          <div class="cor-card">
+            <div class="cor-swatch" style="background:#C27A5A;"></div>
+            <div class="cor-info">
+              <p class="cor-nome">Terracota</p>
+              <p class="cor-hex">#C27A5A</p>
+              <p class="cor-uso">Cor primária. CTAs, destaques, bordas, labels</p>
+            </div>
+          </div>
+          <div class="cor-card">
+            <div class="cor-swatch" style="background:#7B3D5E;"></div>
+            <div class="cor-info">
+              <p class="cor-nome">Borgonha</p>
+              <p class="cor-hex">#7B3D5E</p>
+              <p class="cor-uso">Acento premium. Gradientes, detalhes visuais</p>
+            </div>
+          </div>
+          <div class="cor-card">
+            <div class="cor-swatch" style="background:#2A2A2A;"></div>
+            <div class="cor-info">
+              <p class="cor-nome">Carvão</p>
+              <p class="cor-hex">#2A2A2A</p>
+              <p class="cor-uso">Texto, fundos escuros, seções de contraste</p>
+            </div>
+          </div>
+          <div class="cor-card">
+            <div class="cor-swatch" style="background:#C4A882;"></div>
+            <div class="cor-info">
+              <p class="cor-nome">Dourado</p>
+              <p class="cor-hex">#C4A882</p>
+              <p class="cor-uso">Detalhes finos, linhas, ícones sobre escuro</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Combinações -->
+        <div class="cores-combinacoes">
+          <p class="cores-comb-title">Combinações recomendadas</p>
+          <div class="comb-grid">
+            <div class="comb-card">
+              <div class="comb-preview" style="background:#FAF7F2; color:#C27A5A;">CHIRCOFF</div>
+              <div class="comb-label">Linen + Terracota · Uso cotidiano, digital</div>
+            </div>
+            <div class="comb-card">
+              <div class="comb-preview" style="background:#2A2A2A; color:#C4A882;">CHIRCOFF</div>
+              <div class="comb-label">Carvão + Dourado · Premium, impresso</div>
+            </div>
+            <div class="comb-card">
+              <div class="comb-preview" style="background:linear-gradient(135deg,#C27A5A,#7B3D5E); color:#fff;">CHIRCOFF</div>
+              <div class="comb-label">Gradiente Terra–Borgonha · Stories, capas</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================
+           03 — TIPOGRAFIA
+      ========================= -->
+      <section class="brand-section" id="tipografia">
+        <div class="brand-section-num">03</div>
+        <h2 class="brand-section-title">Tipografia</h2>
+        <p class="brand-section-desc">
+          Duas famílias tipográficas. A Playfair Display traz sofisticação editorial e feminilidade nos títulos. A DM Sans traz clareza e leveza no corpo do texto.
+        </p>
+
+        <!-- Playfair Display -->
+        <div class="tipo-showcase">
+          <p class="tipo-label">Fonte primária · Títulos e Destaques</p>
+          <p class="tipo-exemplo-serif">Playfair Display</p>
+          <p class="tipo-exemplo-serif-italic">Elegância que comunica.</p>
+          <p class="tipo-exemplo-sans">Usada nos títulos, subtítulos, citações, taglines e no logotipo. Representa a personalidade editorial e feminina da marca.</p>
+          <div class="tipo-meta">
+            <div class="tipo-meta-item"><strong>Família</strong>Playfair Display</div>
+            <div class="tipo-meta-item"><strong>Pesos</strong>Regular 400, Medium 500</div>
+            <div class="tipo-meta-item"><strong>Estilo</strong>Normal + Itálico</div>
+            <div class="tipo-meta-item"><strong>Fonte</strong>Google Fonts</div>
+          </div>
+        </div>
+
+        <!-- DM Sans -->
+        <div class="tipo-showcase">
+          <p class="tipo-label">Fonte secundária · Corpo e Interface</p>
+          <p style="font-family:'DM Sans',sans-serif;font-size:2.5rem;font-weight:400;color:var(--charcoal);margin-bottom:0.5rem;">DM Sans</p>
+          <p style="font-family:'DM Sans',sans-serif;font-size:1rem;font-weight:300;color:var(--warm-gray);line-height:1.75;">Usada em todos os textos de suporte, descrições, listas, labels, botões e interface. Leveza e neutralidade que equilibram a personalidade da Playfair.</p>
+          <div class="tipo-meta">
+            <div class="tipo-meta-item"><strong>Família</strong>DM Sans</div>
+            <div class="tipo-meta-item"><strong>Pesos</strong>Light 300, Regular 400, Medium 500</div>
+            <div class="tipo-meta-item"><strong>Estilo</strong>Normal</div>
+            <div class="tipo-meta-item"><strong>Fonte</strong>Google Fonts</div>
+          </div>
+        </div>
+
+        <!-- Hierarquia -->
+        <div class="tipo-hierarquia">
+          <div class="tipo-hier-item">
+            <span class="tipo-hier-label">H1 · Hero</span>
+            <span style="font-family:var(--font-serif);font-size:3rem;font-weight:400;color:var(--charcoal);line-height:1.1;">Título principal</span>
+          </div>
+          <div class="tipo-hier-item">
+            <span class="tipo-hier-label">H2 · Seção</span>
+            <span style="font-family:var(--font-serif);font-size:2rem;font-weight:400;color:var(--charcoal);">Título de seção</span>
+          </div>
+          <div class="tipo-hier-item">
+            <span class="tipo-hier-label">H3 · Card</span>
+            <span style="font-family:var(--font-serif);font-size:1.15rem;font-weight:500;color:var(--charcoal);">Título de card</span>
+          </div>
+          <div class="tipo-hier-item">
+            <span class="tipo-hier-label">Label</span>
+            <span style="font-size:0.68rem;font-weight:500;letter-spacing:0.25em;text-transform:uppercase;color:var(--terra);">LABEL DE SEÇÃO</span>
+          </div>
+          <div class="tipo-hier-item">
+            <span class="tipo-hier-label">Body</span>
+            <span style="font-size:0.95rem;font-weight:300;color:var(--warm-gray);line-height:1.75;">Texto corrido, descrições e parágrafos de apoio.</span>
+          </div>
+          <div class="tipo-hier-item">
+            <span class="tipo-hier-label">Caption</span>
+            <span style="font-size:0.75rem;font-weight:300;color:var(--warm-gray);">Legendas, notas e metadados</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================
+           04 — MANUSCRITO (Pinyon Script)
+      ========================= -->
+      <section class="brand-section" id="manuscrito">
+        <div class="brand-section-num">04</div>
+        <h2 class="brand-section-title">Fonte Manuscrita</h2>
+        <p class="brand-section-desc">
+          A Pinyon Script é a alma emocional da marca. Usada com parcimônia — nunca como fonte de texto corrido — ela introduz calor, feminilidade e humanidade em momentos específicos de impacto.
+        </p>
+
+        <!-- Showcase principal -->
+        <div style="background:var(--charcoal);padding:4rem 3rem;margin-bottom:2rem;text-align:center;">
+          <p style="font-family:'Pinyon Script',cursive;font-size:5rem;color:var(--white);line-height:1.1;margin-bottom:1rem;">Sua rotina. Sua presença.</p>
+          <p style="font-size:0.7rem;letter-spacing:0.22em;text-transform:uppercase;color:rgba(255,255,255,0.25);">Tagline oficial da marca · Pinyon Script</p>
+        </div>
+
+        <!-- Variações de uso -->
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:2.5rem;">
+          <div style="background:var(--linen-2);padding:2.5rem 2rem;text-align:center;">
+            <p style="font-size:0.62rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--warm-gray);margin-bottom:1.5rem;font-weight:500;">Sobre fundo claro</p>
+            <p style="font-family:'Pinyon Script',cursive;font-size:2.8rem;color:var(--terra);line-height:1.15;">Presença real.</p>
+          </div>
+          <div style="background:var(--terra);padding:2.5rem 2rem;text-align:center;">
+            <p style="font-size:0.62rem;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-bottom:1.5rem;font-weight:500;">Sobre terracota</p>
+            <p style="font-family:'Pinyon Script',cursive;font-size:2.8rem;color:var(--white);line-height:1.15;">Seja autêntica.</p>
+          </div>
+          <div style="background:var(--charcoal);padding:2.5rem 2rem;text-align:center;">
+            <p style="font-size:0.62rem;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,255,255,0.25);margin-bottom:1.5rem;font-weight:500;">Sobre escuro</p>
+            <p style="font-family:'Pinyon Script',cursive;font-size:2.8rem;color:var(--gold);line-height:1.15;">Seu trabalho.</p>
+          </div>
+        </div>
+
+        <!-- Combinação com serif -->
+        <div style="background:var(--white);border:1px solid rgba(196,168,130,0.2);padding:3rem;margin-bottom:2rem;">
+          <p style="font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--terra);font-weight:500;margin-bottom:1.5rem;">Combinação recomendada — Script + Serif</p>
+          <p style="font-family:'Pinyon Script',cursive;font-size:3.5rem;color:var(--terra);line-height:1;margin-bottom:0.25rem;">Pérsia Chircoff</p>
+          <p style="font-family:'Cormorant Garamond',Georgia,serif;font-size:1.1rem;font-weight:300;font-style:italic;color:var(--warm-gray);letter-spacing:0.06em;">Documentação visual da prática profissional</p>
+        </div>
+
+        <!-- Regras de uso -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+          <div style="padding:1.5rem;background:rgba(184,105,62,0.05);border-left:3px solid var(--terra);">
+            <p style="font-size:0.72rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--charcoal);margin-bottom:1rem;">Usar para</p>
+            <ul style="list-style:none;">
+              <li style="font-size:0.85rem;font-weight:300;color:var(--warm-gray);padding:0.3rem 0 0.3rem 1rem;position:relative;">
+                <span style="position:absolute;left:0;color:var(--terra);">+</span>Tagline "Sua rotina. Sua presença."</li>
+              <li style="font-size:0.85rem;font-weight:300;color:var(--warm-gray);padding:0.3rem 0 0.3rem 1rem;position:relative;">
+                <span style="position:absolute;left:0;color:var(--terra);">+</span>CTA emocional no site e stories</li>
+              <li style="font-size:0.85rem;font-weight:300;color:var(--warm-gray);padding:0.3rem 0 0.3rem 1rem;position:relative;">
+                <span style="position:absolute;left:0;color:var(--terra);">+</span>Citações e frases de impacto</li>
+              <li style="font-size:0.85rem;font-weight:300;color:var(--warm-gray);padding:0.3rem 0 0.3rem 1rem;position:relative;">
+                <span style="position:absolute;left:0;color:var(--terra);">+</span>Nome "Pérsia" em assinaturas</li>
+              <li style="font-size:0.85rem;font-weight:300;color:var(--warm-gray);padding:0.3rem 0 0.3rem 1rem;position:relative;">
+                <span style="position:absolute;left:0;color:var(--terra);">+</span>Capas de Instagram (uso esparso)</li>
+            </ul>
+          </div>
+          <div style="padding:1.5rem;background:rgba(42,42,42,0.03);border-left:3px solid rgba(42,42,42,0.15);">
+            <p style="font-size:0.72rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--warm-gray);margin-bottom:1rem;">Nunca usar para</p>
+            <ul style="list-style:none;">
+              <li style="font-size:0.85rem;font-weight:300;color:var(--warm-gray);padding:0.3rem 0 0.3rem 1rem;position:relative;">
+                <span style="position:absolute;left:0;color:rgba(192,80,80,0.5);">×</span>Texto corrido ou descrições</li>
+              <li style="font-size:0.85rem;font-weight:300;color:var(--warm-gray);padding:0.3rem 0 0.3rem 1rem;position:relative;">
+                <span style="position:absolute;left:0;color:rgba(192,80,80,0.5);">×</span>Nome dos pacotes ou preços</li>
+              <li style="font-size:0.85rem;font-weight:300;color:var(--warm-gray);padding:0.3rem 0 0.3rem 1rem;position:relative;">
+                <span style="position:absolute;left:0;color:rgba(192,80,80,0.5);">×</span>Logotipo CHIRCOFF</li>
+              <li style="font-size:0.85rem;font-weight:300;color:var(--warm-gray);padding:0.3rem 0 0.3rem 1rem;position:relative;">
+                <span style="position:absolute;left:0;color:rgba(192,80,80,0.5);">×</span>Labels, botões ou interface</li>
+              <li style="font-size:0.85rem;font-weight:300;color:var(--warm-gray);padding:0.3rem 0 0.3rem 1rem;position:relative;">
+                <span style="position:absolute;left:0;color:rgba(192,80,80,0.5);">×</span>Frases longas (acima de 6 palavras)</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================
+           05 — ELEMENTOS GRÁFICOS (renumerado)
+      ========================= -->
+      <section class="brand-section" id="elementos">
+        <div class="brand-section-num">04</div>
+        <h2 class="brand-section-title">Elementos Gráficos</h2>
+        <p class="brand-section-desc">
+          Elementos simples, minimalistas e carregados de intenção. A marca não usa ícones genéricos — usa geometria e textura que reforçam autenticidade.
+        </p>
+
+        <div class="elementos-grid">
+          <div class="elemento-card">
+            <div class="elemento-preview">
+              <div class="el-borda"></div>
+            </div>
+            <p class="elemento-nome">Borda superior terracota</p>
+            <p class="elemento-desc">2px de espessura, cor terracota. Usada para hierarquizar cards e separar seções com personalidade.</p>
+          </div>
+          <div class="elemento-card">
+            <div class="elemento-preview">
+              <div class="el-linha"></div>
+            </div>
+            <p class="elemento-nome">Linha de gradiente</p>
+            <p class="elemento-desc">Linha horizontal com fade nas extremidades. Usada como divisor elegante entre seções.</p>
+          </div>
+          <div class="elemento-card">
+            <div class="elemento-preview">
+              <div class="el-ponto"></div>
+            </div>
+            <p class="elemento-nome">Ponto dourado</p>
+            <p class="elemento-desc">Círculo de 8–10px na cor #C4A882. Elemento de respiro e detalhe em composições e imagens.</p>
+          </div>
+          <div class="elemento-card">
+            <div class="elemento-preview">
+              <div class="el-barra"></div>
+            </div>
+            <p class="elemento-nome">Barra de gradiente</p>
+            <p class="elemento-desc">3px de largura, gradiente terracota → borgonha. Usada como border-left em citações e destaques.</p>
+          </div>
+          <div class="elemento-card">
+            <div class="elemento-preview">
+              <div class="el-cantos"></div>
+            </div>
+            <p class="elemento-nome">Cantos decorativos</p>
+            <p class="elemento-desc">Cantos com linhas finas em terracota. Usados para delimitar imagens e composições de forma editorial.</p>
+          </div>
+          <div class="elemento-card">
+            <div class="elemento-preview" style="overflow:hidden;border-radius:3px;background:linear-gradient(135deg,var(--terra),var(--bordo));color:white;font-family:var(--font-serif);font-size:1.4rem;font-style:italic;padding:1rem;">
+              "Texto"
+            </div>
+            <p class="elemento-nome">Bloco de citação</p>
+            <p class="elemento-desc">Gradiente terracota–borgonha com texto serif itálico branco. Usado em cards de impacto e destaques visuais.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================
+           05 — PERSONALIDADE
+      ========================= -->
+      <section class="brand-section" id="personalidade">
+        <div class="brand-section-num">05</div>
+        <h2 class="brand-section-title">Personalidade da Marca</h2>
+        <p class="brand-section-desc">
+          Chircoff tem arquétipo duplo: A Criadora e A Sábia. Cria beleza a partir da realidade. Entende antes de agir. Não decora — documenta. Não encena — revela.
+        </p>
+
+        <div class="personalidade-grid">
+          <div class="personalidade-card">
+            <p class="personalidade-icon">P</p>
+            <p class="personalidade-nome">Presença</p>
+            <p class="personalidade-desc">Chircoff vai até o cliente. Não espera o trabalho vir até ela. Isso é um valor, não um detalhe operacional.</p>
+          </div>
+          <div class="personalidade-card">
+            <p class="personalidade-icon">A</p>
+            <p class="personalidade-nome">Autenticidade</p>
+            <p class="personalidade-desc">Nada de pose. Nada de artificial. O resultado reflete a realidade — e é isso que gera conexão.</p>
+          </div>
+          <div class="personalidade-card">
+            <p class="personalidade-icon">P</p>
+            <p class="personalidade-nome">Precisão</p>
+            <p class="personalidade-desc">Curadoria rigorosa. Não entrega volume — entrega o que importa. Qualidade acima de quantidade.</p>
+          </div>
+          <div class="personalidade-card">
+            <p class="personalidade-icon">C</p>
+            <p class="personalidade-nome">Calor</p>
+            <p class="personalidade-desc">Feminina, próxima e acessível. Chircoff cria conforto para que o cliente se mostre de verdade.</p>
+          </div>
+        </div>
+
+        <!-- Valores da marca -->
+        <div style="margin-top:3rem;">
+          <p class="section-label">Valores em uma frase</p>
+          <blockquote style="font-family:var(--font-serif);font-size:1.5rem;font-style:italic;color:var(--charcoal);padding-left:1.5rem;border-left:3px solid var(--terra);line-height:1.55;">
+            "Eu não fotografo o que você quer parecer.<br>Eu documento o que você de fato é."
+          </blockquote>
+        </div>
+      </section>
+
+      <!-- ========================
+           06 — TOM DE VOZ
+      ========================= -->
+      <section class="brand-section" id="tom">
+        <div class="brand-section-num">06</div>
+        <h2 class="brand-section-title">Tom de Voz</h2>
+        <p class="brand-section-desc">
+          Direto, cálido e seguro. Chircoff não usa floreios nem jargão de marketing. Fala como alguém que sabe o que faz — e que se importa com quem atende.
+        </p>
+
+        <div class="tom-grid">
+          <div class="tom-card positivo">
+            <p class="tom-card-title">A Chircoff fala assim</p>
+            <ul class="tom-lista">
+              <li>Direta, sem rodeios</li>
+              <li>Cálida, sem ser informal demais</li>
+              <li>Confiante, não arrogante</li>
+              <li>Específica sobre o serviço</li>
+              <li>Usa frases curtas com peso</li>
+              <li>Nomeia o trabalho como documentação, não ensaio</li>
+              <li>Fala em presença, autenticidade, rotina</li>
+            </ul>
+          </div>
+          <div class="tom-card negativo">
+            <p class="tom-card-title">A Chircoff não fala assim</p>
+            <ul class="tom-lista">
+              <li>Linguagem genérica de fotógrafa</li>
+              <li>Expressões vazias ("Realize seu sonho")</li>
+              <li>Tom excessivamente informal ou jovem</li>
+              <li>Termos de social media ("conteúdo", "feed", "engajamento")</li>
+              <li>Exclamações excessivas</li>
+              <li>Tom subserviente ("qualquer dúvida é só chamar! 😊")</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Exemplos práticos -->
+        <p class="exemplos-title">Exemplos de comunicação</p>
+
+        <div class="exemplo-grid">
+          <div class="exemplo-card">
+            <p class="exemplo-label ruim">Não usar</p>
+            <p class="exemplo-text">"Olá! Faço ensaios fotográficos para você se sentir confiante nas redes sociais! Vou criar conteúdo incrível pra seu perfil crescer! 📸✨"</p>
+          </div>
+          <div class="exemplo-card">
+            <p class="exemplo-label bom">Usar</p>
+            <p class="exemplo-text">"Vou ao seu local de trabalho, observo sua rotina e documento você trabalhando de verdade. O resultado é um banco de imagens autêntico — não um ensaio."</p>
+          </div>
+          <div class="exemplo-card">
+            <p class="exemplo-label ruim">Não usar</p>
+            <p class="exemplo-text">"Meu serviço é mais barato que fotógrafo! Super acessível! Atendo qualquer profissional! Entre em contato que conversamos 😍"</p>
+          </div>
+          <div class="exemplo-card">
+            <p class="exemplo-label bom">Usar</p>
+            <p class="exemplo-text">"O serviço é mais acessível que um ensaio tradicional — porque o foco é diferente. Não é estúdio, não é produção. É presença real no seu ambiente."</p>
+          </div>
+          <div class="exemplo-card">
+            <p class="exemplo-label ruim">Não usar</p>
+            <p class="exemplo-text">"Bio do Instagram: 📸 Fotógrafa | Criadora de conteúdo | Faço seu perfil bombar 🚀 | BH"</p>
+          </div>
+          <div class="exemplo-card">
+            <p class="exemplo-label bom">Usar</p>
+            <p class="exemplo-text">"Bio do Instagram: Chircoff · Documentação visual da rotina profissional · Sua presença nas redes com autenticidade · Belo Horizonte"</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================
+           07 — APLICAÇÕES
+      ========================= -->
+      <section class="brand-section" id="aplicacoes">
+        <div class="brand-section-num">07</div>
+        <h2 class="brand-section-title">Aplicações</h2>
+        <p class="brand-section-desc">
+          Como a identidade Chircoff se traduz nos canais de comunicação. Cada aplicação deve reforçar o mesmo posicionamento: presença real, resultado autêntico.
+        </p>
+
+        <div class="aplicacoes-grid">
+
+          <!-- Instagram Bio -->
+          <div class="aplicacao-card">
+            <div class="aplicacao-header">
+              <p class="aplicacao-titulo">Instagram — Bio</p>
+              <span class="aplicacao-badge">@chircoff</span>
+            </div>
+            <div class="aplicacao-body">
+              <div class="insta-mockup">
+                <div class="insta-avatar"></div>
+                <p class="insta-nome">Chircoff</p>
+                <p class="insta-handle">@chircoff</p>
+                <p class="insta-bio">
+                  Documentação visual da rotina profissional<br>
+                  Sua presença nas redes com autenticidade<br>
+                  📍 Belo Horizonte · deslocamento sob consulta<br>
+                  ⬇ Conheça os pacotes
+                </p>
+                <a href="#" class="insta-link">chircoff.com.br/pacotes</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- WhatsApp Business -->
+          <div class="aplicacao-card">
+            <div class="aplicacao-header">
+              <p class="aplicacao-titulo">WhatsApp Business</p>
+              <span class="aplicacao-badge">Perfil profissional</span>
+            </div>
+            <div class="aplicacao-body">
+              <div class="wa-mockup">
+                <div class="wa-header">
+                  <div class="wa-avatar"></div>
+                  <div class="wa-nome-wrap">
+                    <strong>Chircoff</strong>
+                    <span>Documentação visual profissional</span>
+                  </div>
+                </div>
+                <p class="wa-status">
+                  📸 Vou ao seu local de trabalho e documento sua rotina profissional.<br><br>
+                  Pacotes de 3h a 12h · Belo Horizonte e região.<br><br>
+                  Para saber disponibilidade e detalhes, me chame aqui.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Proposta Comercial -->
+          <div class="aplicacao-card">
+            <div class="aplicacao-header">
+              <p class="aplicacao-titulo">Proposta Comercial</p>
+              <span class="aplicacao-badge">Modelo padrão</span>
+            </div>
+            <div class="aplicacao-body">
+              <div class="proposta-mockup">
+                <div class="proposta-header">
+                  <p class="proposta-logo">CHIRCO<span>FF</span></p>
+                  <p class="proposta-data">Belo Horizonte, Janeiro 2025</p>
+                </div>
+                <div class="proposta-body">
+                  <p class="proposta-para">Proposta para</p>
+                  <p class="proposta-cliente">Nome da Cliente</p>
+                  <p class="proposta-assunto">Sessão de Documentação Visual · Pacote A Rotina · 5h</p>
+                </div>
+              </div>
+              <p style="font-size:0.77rem;color:var(--warm-gray);margin-top:1rem;font-weight:300;line-height:1.6;">Cabeçalho carvão com logo, nome do pacote em destaque terracota, dados da cliente em Playfair. Ver arquivo <code>contrato-modelo.md</code> para o template completo.</p>
+            </div>
+          </div>
+
+          <!-- Assinatura de E-mail -->
+          <div class="aplicacao-card">
+            <div class="aplicacao-header">
+              <p class="aplicacao-titulo">Assinatura de E-mail</p>
+              <span class="aplicacao-badge">Padrão</span>
+            </div>
+            <div class="aplicacao-body">
+              <div class="assinatura-mockup">
+                <p class="assinatura-nome">Pérsia Chircoff</p>
+                <p class="assinatura-cargo">Documentação Visual Profissional</p>
+                <div class="assinatura-linha"></div>
+                <div class="assinatura-contato">
+                  WhatsApp: (31) XXXXX-XXXX<br>
+                  Instagram: @chircoff<br>
+                  Belo Horizonte, MG
+                </div>
+                <p class="assinatura-brand">CHIRCO<span>FF</span></p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Destaques do Instagram -->
+        <div style="margin-top:2.5rem;">
+          <p class="section-label" style="margin-bottom:1.5rem;">Instagram — Estrutura de Destaques</p>
+          <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:1rem;">
+            <div style="text-align:center;">
+              <div style="width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,var(--terra),var(--bordo));margin:0 auto 0.5rem;"></div>
+              <p style="font-size:0.72rem;color:var(--warm-gray);">O Serviço</p>
+            </div>
+            <div style="text-align:center;">
+              <div style="width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,var(--bordo),var(--charcoal));margin:0 auto 0.5rem;"></div>
+              <p style="font-size:0.72rem;color:var(--warm-gray);">Portfólio</p>
+            </div>
+            <div style="text-align:center;">
+              <div style="width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--terra));margin:0 auto 0.5rem;"></div>
+              <p style="font-size:0.72rem;color:var(--warm-gray);">Pacotes</p>
+            </div>
+            <div style="text-align:center;">
+              <div style="width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,var(--linen-2),var(--terra));margin:0 auto 0.5rem;"></div>
+              <p style="font-size:0.72rem;color:var(--warm-gray);">Bastidores</p>
+            </div>
+            <div style="text-align:center;">
+              <div style="width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,var(--terra),var(--gold));margin:0 auto 0.5rem;"></div>
+              <p style="font-size:0.72rem;color:var(--warm-gray);">Depoimentos</p>
+            </div>
+            <div style="text-align:center;">
+              <div style="width:60px;height:60px;border-radius:50%;background:var(--charcoal);margin:0 auto 0.5rem;"></div>
+              <p style="font-size:0.72rem;color:var(--warm-gray);">Sobre</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================
+           08 — O QUE NÃO FAZER
+      ========================= -->
+      <section class="brand-section" id="nao-fazer">
+        <div class="brand-section-num">08</div>
+        <h2 class="brand-section-title">O que Não Fazer</h2>
+        <p class="brand-section-desc">
+          A identidade Chircoff é construída tanto pelo que ela é quanto pelo que ela não é. Estas diretrizes protegem o posicionamento da marca.
+        </p>
+
+        <div class="proibicoes-grid">
+          <div class="proibicao-card">
+            <p class="proibicao-num">01</p>
+            <p class="proibicao-title">Não usar a palavra "ensaio"</p>
+            <p class="proibicao-desc">Chircoff não faz ensaio. Usa sempre "documentação", "registro profissional" ou "captura da rotina".</p>
+          </div>
+          <div class="proibicao-card">
+            <p class="proibicao-num">02</p>
+            <p class="proibicao-title">Não se posicionar como social media</p>
+            <p class="proibicao-desc">Não criar legendas, não planejar posts, não gerenciar perfis. Fora do escopo e dilui o posicionamento.</p>
+          </div>
+          <div class="proibicao-card">
+            <p class="proibicao-num">03</p>
+            <p class="proibicao-title">Não usar emojis em excesso</p>
+            <p class="proibicao-desc">Máximo 1–2 emojis funcionais por comunicação. Nenhum em propostas, contratos ou bio do Instagram.</p>
+          </div>
+          <div class="proibicao-card">
+            <p class="proibicao-num">04</p>
+            <p class="proibicao-title">Não distorcer o logo</p>
+            <p class="proibicao-desc">Não inclinar, esticar, comprimir, aplicar sombra, outline ou qualquer efeito sobre o logotipo CHIRCOFF.</p>
+          </div>
+          <div class="proibicao-card">
+            <p class="proibicao-num">05</p>
+            <p class="proibicao-title">Não usar fontes não-autorizadas</p>
+            <p class="proibicao-desc">Apenas Playfair Display (títulos) e DM Sans (corpo). Nenhuma outra família tipográfica nas comunicações da marca.</p>
+          </div>
+          <div class="proibicao-card">
+            <p class="proibicao-num">06</p>
+            <p class="proibicao-title">Não posicionar como "barato"</p>
+            <p class="proibicao-desc">O serviço é acessível em relação ao estúdio tradicional — não "barato". Nunca usar essa palavra. O valor é diferente, não menor.</p>
+          </div>
+          <div class="proibicao-card">
+            <p class="proibicao-num">07</p>
+            <p class="proibicao-title">Não usar cores fora da paleta</p>
+            <p class="proibicao-desc">Sem azul, verde, rosa-pink, roxo-saturado ou qualquer cor fora do sistema. A paleta é a identidade.</p>
+          </div>
+          <div class="proibicao-card">
+            <p class="proibicao-num">08</p>
+            <p class="proibicao-title">Não subestimar o serviço</p>
+            <p class="proibicao-desc">Jamais dizer "só tiro umas fotos". Chircoff preenche um gap que ninguém mais preenche. Sempre comunicar o valor completo.</p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <p class="footer-logo">CHIRCO<span>FF</span></p>
+    <p class="footer-text">Manual de Marca · Versão 1.0 · 2025</p>
+    <p class="footer-location">Belo Horizonte, MG</p>
+  </footer>
+
+</body>
+</html>

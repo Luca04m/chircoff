@@ -1,0 +1,1650 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chircoff · Plataforma</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400;1,500&family=Pinyon+Script&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --linen:      #FAF7F2;
+      --linen-2:    #F0EAE0;
+      --terra:      #B8693E;
+      --terra-deep: #9A5230;
+      --terra-pale: rgba(184,105,62,0.08);
+      --bordo:      #6E3352;
+      --charcoal:   #1E1E1E;
+      --charcoal-2: #252525;
+      --sidebar-bg: #181818;
+      --warm-gray:  #8A8178;
+      --gold:       #C4A882;
+      --white:      #FFFFFF;
+      --border:     rgba(196,168,130,0.18);
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-script:'Pinyon Script', cursive;
+      --font-sans:  'DM Sans', system-ui, sans-serif;
+      --radius: 3px;
+      --shadow: 0 2px 12px rgba(0,0,0,0.06);
+      --transition: 0.22s ease;
+
+      /* Status colors */
+      --status-confirmed: #4A7C59;
+      --status-pending:   #9A7A3A;
+      --status-done:      #5A6A8A;
+      --status-cancelled: #8A4A4A;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { height: 100%; }
+
+    body {
+      font-family: var(--font-sans);
+      background: #F4F0EB;
+      color: var(--charcoal);
+      height: 100%;
+      display: flex;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ============================
+       SIDEBAR
+    ============================ */
+    .sidebar {
+      width: 240px;
+      min-height: 100vh;
+      background: var(--sidebar-bg);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+
+    .sidebar-brand {
+      padding: 2rem 1.5rem 1.5rem;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .sidebar-logo {
+      font-family: var(--font-serif);
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--white);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      display: block;
+    }
+
+    .sidebar-logo span { color: var(--terra); }
+
+    .sidebar-tagline {
+      font-size: 0.68rem;
+      color: rgba(255,255,255,0.25);
+      font-weight: 300;
+      margin-top: 0.3rem;
+      letter-spacing: 0.04em;
+    }
+
+    .sidebar-nav {
+      flex: 1;
+      padding: 1.5rem 0;
+    }
+
+    .sidebar-section-label {
+      font-size: 0.58rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.2);
+      font-weight: 500;
+      padding: 1rem 1.5rem 0.5rem;
+    }
+
+    .sidebar-link {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.75rem 1.5rem;
+      font-size: 0.84rem;
+      font-weight: 400;
+      color: rgba(255,255,255,0.45);
+      text-decoration: none;
+      cursor: pointer;
+      transition: all var(--transition);
+      border-left: 2px solid transparent;
+    }
+
+    .sidebar-link:hover {
+      color: rgba(255,255,255,0.8);
+      background: rgba(255,255,255,0.04);
+    }
+
+    .sidebar-link.active {
+      color: var(--white);
+      background: rgba(184,105,62,0.12);
+      border-left-color: var(--terra);
+    }
+
+    .sidebar-link .icon {
+      width: 18px;
+      height: 18px;
+      opacity: 0.6;
+      flex-shrink: 0;
+    }
+
+    .sidebar-link.active .icon { opacity: 1; }
+
+    .sidebar-footer {
+      padding: 1.5rem;
+      border-top: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .sidebar-user {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .sidebar-avatar {
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--terra), var(--bordo));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 0.9rem;
+      color: var(--white);
+      flex-shrink: 0;
+    }
+
+    .sidebar-user-name {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.65);
+      font-weight: 400;
+    }
+
+    .sidebar-user-role {
+      font-size: 0.68rem;
+      color: rgba(255,255,255,0.25);
+      font-weight: 300;
+    }
+
+    /* ============================
+       MAIN CONTENT
+    ============================ */
+    .main {
+      flex: 1;
+      min-height: 100vh;
+      overflow-y: auto;
+    }
+
+    .main-section { display: none; }
+    .main-section.active { display: block; }
+
+    /* ============================
+       TOPBAR
+    ============================ */
+    .topbar {
+      height: 64px;
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .topbar-title {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      font-weight: 500;
+      color: var(--charcoal);
+    }
+
+    .topbar-actions {
+      display: flex;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    .topbar-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.55rem 1.1rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      border: none;
+      cursor: pointer;
+      transition: all var(--transition);
+      text-decoration: none;
+      font-family: var(--font-sans);
+    }
+
+    .topbar-btn.primary {
+      background: var(--terra);
+      color: var(--white);
+    }
+
+    .topbar-btn.primary:hover { background: var(--terra-deep); }
+
+    .topbar-btn.ghost {
+      background: transparent;
+      color: var(--warm-gray);
+      border: 1px solid var(--border);
+    }
+
+    .topbar-btn.ghost:hover { border-color: var(--terra); color: var(--terra); }
+
+    /* ============================
+       PAGE CONTENT WRAPPER
+    ============================ */
+    .page-content {
+      padding: 2.5rem;
+    }
+
+    /* ============================
+       STATS CARDS
+    ============================ */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .stat-card {
+      background: var(--white);
+      padding: 1.5rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat-card::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 3px; height: 100%;
+    }
+
+    .stat-card.terra::after  { background: var(--terra); }
+    .stat-card.gold::after   { background: var(--gold); }
+    .stat-card.bordo::after  { background: var(--bordo); }
+    .stat-card.green::after  { background: #4A7C59; }
+
+    .stat-label {
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--warm-gray);
+      font-weight: 500;
+      margin-bottom: 0.75rem;
+    }
+
+    .stat-value {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      font-weight: 400;
+      color: var(--charcoal);
+      line-height: 1;
+      margin-bottom: 0.4rem;
+    }
+
+    .stat-sub {
+      font-size: 0.72rem;
+      font-weight: 300;
+      color: var(--warm-gray);
+    }
+
+    .stat-sub.positive { color: #4A7C59; }
+    .stat-sub.pending  { color: var(--terra); }
+
+    /* ============================
+       CONTENT GRID
+    ============================ */
+    .content-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .card-header {
+      padding: 1.25rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .card-title {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--charcoal);
+      letter-spacing: 0.04em;
+    }
+
+    .card-action {
+      font-size: 0.72rem;
+      color: var(--terra);
+      text-decoration: none;
+      cursor: pointer;
+      font-weight: 400;
+    }
+
+    .card-action:hover { text-decoration: underline; }
+
+    /* ============================
+       SESSÃO LIST
+    ============================ */
+    .sessao-item {
+      padding: 1.2rem 1.5rem;
+      border-bottom: 1px solid rgba(196,168,130,0.1);
+      display: grid;
+      grid-template-columns: 48px 1fr auto;
+      gap: 1rem;
+      align-items: center;
+      transition: background var(--transition);
+    }
+
+    .sessao-item:last-child { border-bottom: none; }
+    .sessao-item:hover { background: rgba(250,247,242,0.7); }
+
+    .sessao-data {
+      text-align: center;
+    }
+
+    .sessao-data-dia {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      font-weight: 400;
+      color: var(--charcoal);
+      line-height: 1;
+    }
+
+    .sessao-data-mes {
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--warm-gray);
+      font-weight: 500;
+    }
+
+    .sessao-info {}
+
+    .sessao-cliente {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--charcoal);
+      margin-bottom: 0.2rem;
+    }
+
+    .sessao-detalhe {
+      font-size: 0.75rem;
+      font-weight: 300;
+      color: var(--warm-gray);
+    }
+
+    .sessao-badges {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.35rem;
+    }
+
+    .badge {
+      font-size: 0.62rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.22rem 0.6rem;
+      border-radius: 20px;
+      white-space: nowrap;
+    }
+
+    .badge.confirmed { background: rgba(74,124,89,0.12); color: var(--status-confirmed); }
+    .badge.pending   { background: rgba(154,122,58,0.12); color: var(--status-pending); }
+    .badge.done      { background: rgba(90,106,138,0.12); color: var(--status-done); }
+    .badge.pay-ok    { background: rgba(74,124,89,0.08); color: var(--status-confirmed); border: 1px solid rgba(74,124,89,0.2); }
+    .badge.pay-pend  { background: rgba(184,105,62,0.08); color: var(--terra); border: 1px solid rgba(184,105,62,0.2); }
+
+    /* ============================
+       CLIENTES — MINI LIST
+    ============================ */
+    .cliente-item {
+      padding: 1rem 1.5rem;
+      border-bottom: 1px solid rgba(196,168,130,0.1);
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      transition: background var(--transition);
+    }
+
+    .cliente-item:last-child { border-bottom: none; }
+    .cliente-item:hover { background: rgba(250,247,242,0.7); }
+
+    .cliente-avatar {
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--terra), var(--bordo));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 0.85rem;
+      color: var(--white);
+      flex-shrink: 0;
+    }
+
+    .cliente-info { flex: 1; }
+
+    .cliente-nome {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--charcoal);
+    }
+
+    .cliente-prof {
+      font-size: 0.72rem;
+      color: var(--warm-gray);
+      font-weight: 300;
+    }
+
+    .cliente-valor {
+      font-family: var(--font-serif);
+      font-size: 0.95rem;
+      font-weight: 400;
+      color: var(--charcoal);
+    }
+
+    /* ============================
+       QUICK ACTIONS
+    ============================ */
+    .quick-actions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .qa-btn {
+      background: var(--white);
+      border: 1px solid var(--border);
+      padding: 1.2rem 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      cursor: pointer;
+      transition: all var(--transition);
+      text-decoration: none;
+      color: var(--charcoal);
+      border-radius: var(--radius);
+    }
+
+    .qa-btn:hover {
+      border-color: var(--terra);
+      box-shadow: var(--shadow);
+      transform: translateY(-1px);
+    }
+
+    .qa-icon {
+      width: 36px; height: 36px;
+      background: var(--terra-pale);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--terra);
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    .qa-label {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--charcoal);
+    }
+
+    .qa-sub {
+      font-size: 0.7rem;
+      color: var(--warm-gray);
+      font-weight: 300;
+    }
+
+    /* ============================
+       CLIENTES PAGE — TABLE
+    ============================ */
+    .table-wrap {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .table-filters {
+      padding: 1rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    .filter-input {
+      flex: 1;
+      max-width: 280px;
+      padding: 0.5rem 1rem;
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      font-family: var(--font-sans);
+      color: var(--charcoal);
+      background: #f9f7f4;
+      outline: none;
+      border-radius: var(--radius);
+    }
+
+    .filter-input:focus { border-color: var(--terra); }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    thead th {
+      padding: 0.85rem 1.5rem;
+      text-align: left;
+      font-size: 0.67rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--warm-gray);
+      font-weight: 500;
+      background: #f9f7f4;
+      border-bottom: 1px solid var(--border);
+    }
+
+    tbody td {
+      padding: 1rem 1.5rem;
+      font-size: 0.84rem;
+      color: var(--charcoal);
+      border-bottom: 1px solid rgba(196,168,130,0.08);
+      vertical-align: middle;
+    }
+
+    tbody tr:last-child td { border-bottom: none; }
+
+    tbody tr:hover td { background: rgba(250,247,242,0.6); }
+
+    .td-nome { font-weight: 500; }
+    .td-profissao { color: var(--warm-gray); font-weight: 300; }
+    .td-pacote { color: var(--terra); font-size: 0.78rem; }
+    .td-valor { font-family: var(--font-serif); font-size: 1rem; font-weight: 300; }
+
+    /* ============================
+       SESSÕES PAGE
+    ============================ */
+    .sessoes-lista {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .sessao-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      display: grid;
+      grid-template-columns: 80px 1fr auto;
+      gap: 1.5rem;
+      align-items: center;
+      transition: box-shadow var(--transition);
+    }
+
+    .sessao-card:hover { box-shadow: var(--shadow); }
+
+    .sc-data {
+      text-align: center;
+      padding: 1rem;
+      background: var(--terra-pale);
+      border-radius: var(--radius);
+    }
+
+    .sc-dia {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      font-weight: 400;
+      color: var(--terra);
+      line-height: 1;
+    }
+
+    .sc-mes {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--warm-gray);
+      font-weight: 500;
+    }
+
+    .sc-info {}
+
+    .sc-cliente {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--charcoal);
+      margin-bottom: 0.3rem;
+    }
+
+    .sc-detalhe {
+      font-size: 0.8rem;
+      color: var(--warm-gray);
+      font-weight: 300;
+      margin-bottom: 0.75rem;
+    }
+
+    .sc-badges { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+
+    .sc-actions { display: flex; gap: 0.5rem; flex-direction: column; }
+
+    .sc-btn {
+      padding: 0.45rem 1rem;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      border: 1px solid var(--border);
+      color: var(--warm-gray);
+      background: transparent;
+      cursor: pointer;
+      transition: all var(--transition);
+      font-family: var(--font-sans);
+      white-space: nowrap;
+      text-decoration: none;
+      display: inline-block;
+      text-align: center;
+    }
+
+    .sc-btn:hover { border-color: var(--terra); color: var(--terra); }
+    .sc-btn.primary { background: var(--terra); color: var(--white); border-color: var(--terra); }
+
+    /* ============================
+       FINANCEIRO PAGE
+    ============================ */
+    .fin-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .fin-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+    }
+
+    .fin-label {
+      font-size: 0.67rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--warm-gray);
+      font-weight: 500;
+      margin-bottom: 0.75rem;
+    }
+
+    .fin-value {
+      font-family: var(--font-serif);
+      font-size: 2.2rem;
+      font-weight: 300;
+      color: var(--charcoal);
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+
+    .fin-value.positive { color: #4A7C59; }
+    .fin-value.pending  { color: var(--terra); }
+
+    .fin-bar-wrap {
+      height: 4px;
+      background: rgba(196,168,130,0.2);
+      border-radius: 2px;
+      margin-top: 1rem;
+      overflow: hidden;
+    }
+
+    .fin-bar {
+      height: 100%;
+      background: var(--terra);
+      border-radius: 2px;
+      transition: width 0.6s ease;
+    }
+
+    .fin-table-wrap {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    /* ============================
+       BRIEFINGS PAGE
+    ============================ */
+    .briefing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+
+    .briefing-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      transition: all var(--transition);
+      cursor: pointer;
+    }
+
+    .briefing-card:hover {
+      border-color: var(--terra);
+      box-shadow: var(--shadow);
+    }
+
+    .bc-cliente {
+      font-family: var(--font-serif);
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: var(--charcoal);
+      margin-bottom: 0.25rem;
+    }
+
+    .bc-data {
+      font-size: 0.72rem;
+      color: var(--warm-gray);
+      font-weight: 300;
+      margin-bottom: 1rem;
+    }
+
+    .bc-item {
+      font-size: 0.78rem;
+      color: var(--warm-gray);
+      padding: 0.3rem 0;
+      border-bottom: 1px solid rgba(196,168,130,0.1);
+      font-weight: 300;
+    }
+
+    .bc-item:last-child { border-bottom: none; }
+
+    .bc-item strong {
+      font-weight: 500;
+      color: var(--charcoal);
+    }
+
+    /* ============================
+       SECTION TITLES
+    ============================ */
+    .page-title {
+      font-family: var(--font-serif);
+      font-size: 1.8rem;
+      font-weight: 400;
+      color: var(--charcoal);
+      margin-bottom: 0.3rem;
+    }
+
+    .page-sub {
+      font-size: 0.85rem;
+      font-weight: 300;
+      color: var(--warm-gray);
+      margin-bottom: 2rem;
+    }
+
+    /* ============================
+       EMPTY STATE
+    ============================ */
+    .empty-state {
+      text-align: center;
+      padding: 4rem 2rem;
+      color: var(--warm-gray);
+    }
+
+    .empty-state p { font-size: 0.88rem; font-weight: 300; }
+
+    /* ============================
+       BOTTOM NAV — MOBILE
+    ============================ */
+    .bottom-nav {
+      display: none;
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      z-index: 100;
+      background: var(--sidebar-bg);
+      border-top: 1px solid rgba(196,168,130,0.12);
+      padding: 0.35rem 0 calc(0.35rem + env(safe-area-inset-bottom, 0px));
+    }
+
+    .bottom-nav-inner {
+      display: flex;
+      align-items: stretch;
+      justify-content: space-around;
+    }
+
+    .bnav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.2rem;
+      padding: 0.4rem 0.5rem;
+      color: rgba(255,255,255,0.28);
+      cursor: pointer;
+      transition: color var(--transition);
+      text-decoration: none;
+      flex: 1;
+      min-height: 48px;
+      background: none;
+      border: none;
+      font-family: var(--font-sans);
+    }
+
+    .bnav-item.active { color: var(--terra); }
+
+    .bnav-item svg { width: 20px; height: 20px; flex-shrink: 0; }
+
+    .bnav-item span {
+      font-size: 0.56rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      font-weight: 500;
+      line-height: 1;
+    }
+
+    /* ============================
+       MOBILE RESPONSIVE — < 1024px
+    ============================ */
+    @media (max-width: 1023px) {
+      body { flex-direction: column; }
+
+      .sidebar { display: none; }
+
+      .bottom-nav { display: block; }
+
+      .main {
+        width: 100%;
+        padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+      }
+
+      .topbar { padding: 1rem 1.25rem; }
+
+      .page-content { padding: 1.25rem; }
+
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+
+      .content-grid { grid-template-columns: 1fr; }
+
+      .quick-actions { grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+
+      .fin-stats { grid-template-columns: 1fr; }
+
+      .briefing-grid { grid-template-columns: 1fr; }
+
+      /* Session cards stacked */
+      .sessao-card {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+        padding: 1.25rem;
+      }
+
+      .sc-actions {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+
+      /* Clientes table → card list on mobile */
+      .table-wrap table thead { display: none; }
+
+      .table-wrap table tbody tr {
+        display: block;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        margin-bottom: 0.65rem;
+        padding: 0.85rem 1rem;
+        background: var(--white);
+      }
+
+      .table-wrap table tbody td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.3rem 0;
+        border-bottom: 1px solid rgba(196,168,130,0.08);
+        font-size: 0.82rem;
+      }
+
+      .table-wrap table tbody tr td:last-child { border-bottom: none; }
+
+      .table-wrap table tbody td::before {
+        content: attr(data-label);
+        font-size: 0.65rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--warm-gray);
+        font-weight: 500;
+        margin-right: 0.5rem;
+      }
+
+      .table-wrap table tbody tr:last-child { margin-bottom: 0; }
+      .table-wrap { border: none; background: transparent; }
+      .table-filters { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 0.75rem; }
+    }
+
+    /* Tablet: 640–1023px tweaks */
+    @media (min-width: 640px) and (max-width: 1023px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .quick-actions { grid-template-columns: repeat(3, 1fr); }
+      .briefing-grid { grid-template-columns: 1fr 1fr; }
+      .fin-stats { grid-template-columns: repeat(3, 1fr); }
+      .content-grid { grid-template-columns: 1fr; }
+      .page-content { padding: 1.5rem; }
+    }
+
+    /* Small mobile: single column quick actions */
+    @media (max-width: 400px) {
+      .quick-actions { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================
+       SIDEBAR
+  ========================= -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <a href="landing.html" class="sidebar-logo">CHIRCO<span>FF</span></a>
+      <p class="sidebar-tagline">Plataforma interna</p>
+    </div>
+
+    <nav class="sidebar-nav">
+      <p class="sidebar-section-label">Principal</p>
+
+      <a class="sidebar-link active" onclick="showSection('dashboard')">
+        <svg class="icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="2" y="2" width="7" height="7" rx="1"/>
+          <rect x="11" y="2" width="7" height="7" rx="1"/>
+          <rect x="2" y="11" width="7" height="7" rx="1"/>
+          <rect x="11" y="11" width="7" height="7" rx="1"/>
+        </svg>
+        Dashboard
+      </a>
+
+      <a class="sidebar-link" onclick="showSection('sessoes')">
+        <svg class="icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="3" y="4" width="14" height="14" rx="1"/>
+          <path d="M7 2v4M13 2v4M3 9h14"/>
+        </svg>
+        Sessões
+      </a>
+
+      <a class="sidebar-link" onclick="showSection('clientes')">
+        <svg class="icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="8" cy="7" r="3"/>
+          <path d="M2 17c0-3.31 2.69-6 6-6s6 2.69 6 6"/>
+          <circle cx="15" cy="7" r="2"/>
+          <path d="M18 17c0-2.21-1.34-4.12-3.23-5"/>
+        </svg>
+        Clientes
+      </a>
+
+      <a class="sidebar-link" onclick="showSection('briefings')">
+        <svg class="icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M4 4h12v14H4z"/>
+          <path d="M8 8h4M8 11h4M8 14h2"/>
+        </svg>
+        Briefings
+      </a>
+
+      <a class="sidebar-link" onclick="showSection('financeiro')">
+        <svg class="icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M3 14l4-4 4 3 6-8"/>
+          <circle cx="3" cy="14" r="1.5"/>
+        </svg>
+        Financeiro
+      </a>
+
+      <p class="sidebar-section-label" style="margin-top:0.5rem;">Externo</p>
+
+      <a class="sidebar-link" href="landing.html" target="_blank">
+        <svg class="icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M10 3H3v14h14v-7M17 3l-7 7M12 3h5v5"/>
+        </svg>
+        Ver site público
+      </a>
+
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="sidebar-avatar">P</div>
+        <div>
+          <p class="sidebar-user-name">Pérsia Chircoff</p>
+          <p class="sidebar-user-role">Administradora</p>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ========================
+       BOTTOM NAV (MOBILE)
+  ========================= -->
+  <nav class="bottom-nav">
+    <div class="bottom-nav-inner">
+      <button class="bnav-item active" id="bnav-dashboard" onclick="showSection('dashboard')">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="2" y="2" width="7" height="7" rx="1"/><rect x="11" y="2" width="7" height="7" rx="1"/>
+          <rect x="2" y="11" width="7" height="7" rx="1"/><rect x="11" y="11" width="7" height="7" rx="1"/>
+        </svg>
+        <span>Início</span>
+      </button>
+      <button class="bnav-item" id="bnav-sessoes" onclick="showSection('sessoes')">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="3" y="4" width="14" height="14" rx="1"/><path d="M7 2v4M13 2v4M3 9h14"/>
+        </svg>
+        <span>Sessões</span>
+      </button>
+      <button class="bnav-item" id="bnav-clientes" onclick="showSection('clientes')">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="8" cy="7" r="3"/><path d="M2 17c0-3.31 2.69-6 6-6s6 2.69 6 6"/>
+          <circle cx="15" cy="7" r="2"/><path d="M18 17c0-2.21-1.34-4.12-3.23-5"/>
+        </svg>
+        <span>Clientes</span>
+      </button>
+      <button class="bnav-item" id="bnav-briefings" onclick="showSection('briefings')">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M4 4h12v14H4z"/><path d="M8 8h4M8 11h4M8 14h2"/>
+        </svg>
+        <span>Briefings</span>
+      </button>
+      <button class="bnav-item" id="bnav-financeiro" onclick="showSection('financeiro')">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M3 14l4-4 4 3 6-8"/><circle cx="3" cy="14" r="1.5"/>
+        </svg>
+        <span>Finanças</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ========================
+       MAIN CONTENT
+  ========================= -->
+  <main class="main">
+
+    <!-- ==================
+         DASHBOARD
+    ==================== -->
+    <section id="s-dashboard" class="main-section active">
+      <div class="topbar">
+        <p class="topbar-title">Bom dia, Pérsia ✦</p>
+        <div class="topbar-actions">
+          <button class="topbar-btn ghost" onclick="showSection('sessoes')">Ver agenda</button>
+          <button class="topbar-btn primary" onclick="showSection('sessoes')">+ Nova sessão</button>
+        </div>
+      </div>
+      <div class="page-content">
+
+        <!-- Stats -->
+        <div class="stats-grid">
+          <div class="stat-card terra">
+            <p class="stat-label">Sessões este mês</p>
+            <p class="stat-value">4</p>
+            <p class="stat-sub positive">↑ 1 a mais que março</p>
+          </div>
+          <div class="stat-card green">
+            <p class="stat-label">Receita confirmada</p>
+            <p class="stat-value">R$ 6.450</p>
+            <p class="stat-sub positive">3 pagamentos recebidos</p>
+          </div>
+          <div class="stat-card gold">
+            <p class="stat-label">Aguardando pagamento</p>
+            <p class="stat-value">R$ 975</p>
+            <p class="stat-sub pending">1 parcela pendente</p>
+          </div>
+          <div class="stat-card bordo">
+            <p class="stat-label">Próxima sessão</p>
+            <p class="stat-value" style="font-size:1.5rem;">15 Abr</p>
+            <p class="stat-sub">Ana Lima · A Rotina · 5h</p>
+          </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="quick-actions">
+          <a class="qa-btn" onclick="showSection('sessoes')">
+            <div class="qa-icon">
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5">
+                <rect x="3" y="4" width="14" height="14" rx="1"/><path d="M7 2v4M13 2v4M3 9h14"/>
+              </svg>
+            </div>
+            <div>
+              <p class="qa-label">Nova sessão</p>
+              <p class="qa-sub">Adicionar à agenda</p>
+            </div>
+          </a>
+          <a class="qa-btn" onclick="showSection('briefings')">
+            <div class="qa-icon">
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M4 4h12v14H4z"/><path d="M8 8h4M8 11h4M8 14h2"/>
+              </svg>
+            </div>
+            <div>
+              <p class="qa-label">Novo briefing</p>
+              <p class="qa-sub">Preencher formulário</p>
+            </div>
+          </a>
+          <a class="qa-btn" href="contrato-modelo.md" target="_blank">
+            <div class="qa-icon">
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M4 2h9l5 5v13H4z"/><path d="M13 2v5h5"/><path d="M8 11h6M8 14h4"/>
+              </svg>
+            </div>
+            <div>
+              <p class="qa-label">Gerar contrato</p>
+              <p class="qa-sub">Modelo padrão</p>
+            </div>
+          </a>
+        </div>
+
+        <!-- Grid: Sessões + Clientes -->
+        <div class="content-grid">
+          <div class="card">
+            <div class="card-header">
+              <p class="card-title">Próximas sessões</p>
+              <a class="card-action" onclick="showSection('sessoes')">Ver todas</a>
+            </div>
+            <!-- Sessão 1 -->
+            <div class="sessao-item">
+              <div class="sessao-data">
+                <p class="sessao-data-dia">15</p>
+                <p class="sessao-data-mes">Abr</p>
+              </div>
+              <div class="sessao-info">
+                <p class="sessao-cliente">Ana Lima</p>
+                <p class="sessao-detalhe">Psicóloga · A Rotina · 5h · Savassi</p>
+              </div>
+              <div class="sessao-badges">
+                <span class="badge confirmed">Confirmada</span>
+                <span class="badge pay-ok">Reserva paga</span>
+              </div>
+            </div>
+            <!-- Sessão 2 -->
+            <div class="sessao-item">
+              <div class="sessao-data">
+                <p class="sessao-data-dia">19</p>
+                <p class="sessao-data-mes">Abr</p>
+              </div>
+              <div class="sessao-info">
+                <p class="sessao-cliente">Fernanda Matos</p>
+                <p class="sessao-detalhe">Dentista · O Espaço · 5h · Serra</p>
+              </div>
+              <div class="sessao-badges">
+                <span class="badge confirmed">Confirmada</span>
+                <span class="badge pay-pend">Aguard. reserva</span>
+              </div>
+            </div>
+            <!-- Sessão 3 -->
+            <div class="sessao-item">
+              <div class="sessao-data">
+                <p class="sessao-data-dia">24</p>
+                <p class="sessao-data-mes">Abr</p>
+              </div>
+              <div class="sessao-info">
+                <p class="sessao-cliente">Juliana Rocha</p>
+                <p class="sessao-detalhe">Personal trainer · Primeiro Registro · 3h · Lourdes</p>
+              </div>
+              <div class="sessao-badges">
+                <span class="badge pending">Pendente</span>
+                <span class="badge pay-pend">Sem pagamento</span>
+              </div>
+            </div>
+            <!-- Sessão 4 -->
+            <div class="sessao-item">
+              <div class="sessao-data">
+                <p class="sessao-data-dia">02</p>
+                <p class="sessao-data-mes">Mai</p>
+              </div>
+              <div class="sessao-info">
+                <p class="sessao-cliente">Mariana Costa</p>
+                <p class="sessao-detalhe">Arquiteta · Um Dia · 8h · Funcionários</p>
+              </div>
+              <div class="sessao-badges">
+                <span class="badge confirmed">Confirmada</span>
+                <span class="badge pay-ok">Reserva paga</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <p class="card-title">Clientes recentes</p>
+              <a class="card-action" onclick="showSection('clientes')">Ver todos</a>
+            </div>
+            <div class="cliente-item">
+              <div class="cliente-avatar">A</div>
+              <div class="cliente-info">
+                <p class="cliente-nome">Ana Lima</p>
+                <p class="cliente-prof">Psicóloga · A Rotina</p>
+              </div>
+              <span class="cliente-valor">R$ 1.550</span>
+            </div>
+            <div class="cliente-item">
+              <div class="cliente-avatar">F</div>
+              <div class="cliente-info">
+                <p class="cliente-nome">Fernanda Matos</p>
+                <p class="cliente-prof">Dentista · O Espaço</p>
+              </div>
+              <span class="cliente-valor">R$ 1.950</span>
+            </div>
+            <div class="cliente-item">
+              <div class="cliente-avatar">J</div>
+              <div class="cliente-info">
+                <p class="cliente-nome">Juliana Rocha</p>
+                <p class="cliente-prof">Personal · Primeiro Registro</p>
+              </div>
+              <span class="cliente-valor">R$ 950</span>
+            </div>
+            <div class="cliente-item">
+              <div class="cliente-avatar">M</div>
+              <div class="cliente-info">
+                <p class="cliente-nome">Mariana Costa</p>
+                <p class="cliente-prof">Arquiteta · Um Dia</p>
+              </div>
+              <span class="cliente-valor">R$ 2.800</span>
+            </div>
+            <div class="cliente-item">
+              <div class="cliente-avatar">C</div>
+              <div class="cliente-info">
+                <p class="cliente-nome">Camila Ferreira</p>
+                <p class="cliente-prof">Nutricionista · A Rotina</p>
+              </div>
+              <span class="cliente-valor">R$ 1.550</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================
+         SESSÕES
+    ==================== -->
+    <section id="s-sessoes" class="main-section">
+      <div class="topbar">
+        <p class="topbar-title">Sessões</p>
+        <div class="topbar-actions">
+          <button class="topbar-btn ghost">Filtrar</button>
+          <button class="topbar-btn primary">+ Nova sessão</button>
+        </div>
+      </div>
+      <div class="page-content">
+        <p class="page-title">Agenda</p>
+        <p class="page-sub">Todas as sessões — confirmadas, pendentes e concluídas</p>
+
+        <div class="sessoes-lista">
+
+          <div class="sessao-card">
+            <div class="sc-data">
+              <p class="sc-dia">15</p>
+              <p class="sc-mes">Abr</p>
+            </div>
+            <div class="sc-info">
+              <p class="sc-cliente">Ana Lima</p>
+              <p class="sc-detalhe">Psicóloga · Savassi, BH · 09h00–14h00 · A Rotina (5h) · Sem ambientação</p>
+              <div class="sc-badges">
+                <span class="badge confirmed">Confirmada</span>
+                <span class="badge pay-ok">Reserva paga</span>
+              </div>
+            </div>
+            <div class="sc-actions">
+              <a class="sc-btn" href="briefing-formulario.md" target="_blank">Ver briefing</a>
+              <a class="sc-btn" href="contrato-modelo.md" target="_blank">Ver contrato</a>
+              <button class="sc-btn primary">Marcar concluída</button>
+            </div>
+          </div>
+
+          <div class="sessao-card">
+            <div class="sc-data">
+              <p class="sc-dia">19</p>
+              <p class="sc-mes">Abr</p>
+            </div>
+            <div class="sc-info">
+              <p class="sc-cliente">Fernanda Matos</p>
+              <p class="sc-detalhe">Dentista · Serra, BH · 08h00–13h00 · O Espaço (5h) · Com ambientação</p>
+              <div class="sc-badges">
+                <span class="badge confirmed">Confirmada</span>
+                <span class="badge pay-pend">Aguardando reserva</span>
+              </div>
+            </div>
+            <div class="sc-actions">
+              <a class="sc-btn" href="briefing-formulario.md" target="_blank">Abrir briefing</a>
+              <a class="sc-btn" href="contrato-modelo.md" target="_blank">Ver contrato</a>
+              <button class="sc-btn primary">Confirmar reserva</button>
+            </div>
+          </div>
+
+          <div class="sessao-card">
+            <div class="sc-data">
+              <p class="sc-dia">24</p>
+              <p class="sc-mes">Abr</p>
+            </div>
+            <div class="sc-info">
+              <p class="sc-cliente">Juliana Rocha</p>
+              <p class="sc-detalhe">Personal trainer · Lourdes, BH · Horário a definir · Primeiro Registro (3h)</p>
+              <div class="sc-badges">
+                <span class="badge pending">Pendente</span>
+                <span class="badge pay-pend">Sem pagamento</span>
+              </div>
+            </div>
+            <div class="sc-actions">
+              <button class="sc-btn">Enviar contrato</button>
+              <button class="sc-btn primary">Confirmar sessão</button>
+            </div>
+          </div>
+
+          <div class="sessao-card">
+            <div class="sc-data">
+              <p class="sc-dia">02</p>
+              <p class="sc-mes">Mai</p>
+            </div>
+            <div class="sc-info">
+              <p class="sc-cliente">Mariana Costa</p>
+              <p class="sc-detalhe">Arquiteta · Funcionários, BH · 08h00–17h00 · Um Dia (8h) · Com ambientação</p>
+              <div class="sc-badges">
+                <span class="badge confirmed">Confirmada</span>
+                <span class="badge pay-ok">Reserva paga</span>
+              </div>
+            </div>
+            <div class="sc-actions">
+              <a class="sc-btn" href="briefing-formulario.md" target="_blank">Abrir briefing</a>
+              <a class="sc-btn" href="contrato-modelo.md" target="_blank">Ver contrato</a>
+            </div>
+          </div>
+
+          <!-- Concluída -->
+          <div class="sessao-card" style="opacity:0.6;">
+            <div class="sc-data">
+              <p class="sc-dia">08</p>
+              <p class="sc-mes">Abr</p>
+            </div>
+            <div class="sc-info">
+              <p class="sc-cliente">Camila Ferreira</p>
+              <p class="sc-detalhe">Nutricionista · Prado, BH · A Rotina (5h) · Sem ambientação</p>
+              <div class="sc-badges">
+                <span class="badge done">Concluída</span>
+                <span class="badge pay-ok">Pago integral</span>
+              </div>
+            </div>
+            <div class="sc-actions">
+              <button class="sc-btn">Ver entrega</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================
+         CLIENTES
+    ==================== -->
+    <section id="s-clientes" class="main-section">
+      <div class="topbar">
+        <p class="topbar-title">Clientes</p>
+        <div class="topbar-actions">
+          <button class="topbar-btn primary">+ Nova cliente</button>
+        </div>
+      </div>
+      <div class="page-content">
+        <p class="page-title">Base de clientes</p>
+        <p class="page-sub">Todas as clientes cadastradas</p>
+
+        <div class="table-wrap">
+          <div class="table-filters">
+            <input class="filter-input" type="text" placeholder="Buscar por nome ou profissão...">
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>Nome</th>
+                <th>Profissão</th>
+                <th>Pacote</th>
+                <th>Sessão</th>
+                <th>Status</th>
+                <th>Valor</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="td-nome" data-label="Nome">Ana Lima</td>
+                <td class="td-profissao" data-label="Profissão">Psicóloga</td>
+                <td class="td-pacote" data-label="Pacote">A Rotina</td>
+                <td data-label="Sessão">15 Abr 2025</td>
+                <td data-label="Status"><span class="badge confirmed">Confirmada</span></td>
+                <td class="td-valor" data-label="Valor">R$ 1.550</td>
+              </tr>
+              <tr>
+                <td class="td-nome" data-label="Nome">Fernanda Matos</td>
+                <td class="td-profissao" data-label="Profissão">Dentista</td>
+                <td class="td-pacote" data-label="Pacote">O Espaço</td>
+                <td data-label="Sessão">19 Abr 2025</td>
+                <td data-label="Status"><span class="badge pending">Pendente</span></td>
+                <td class="td-valor" data-label="Valor">R$ 1.950</td>
+              </tr>
+              <tr>
+                <td class="td-nome" data-label="Nome">Juliana Rocha</td>
+                <td class="td-profissao" data-label="Profissão">Personal trainer</td>
+                <td class="td-pacote" data-label="Pacote">Primeiro Registro</td>
+                <td data-label="Sessão">24 Abr 2025</td>
+                <td data-label="Status"><span class="badge pending">Pendente</span></td>
+                <td class="td-valor" data-label="Valor">R$ 950</td>
+              </tr>
+              <tr>
+                <td class="td-nome" data-label="Nome">Mariana Costa</td>
+                <td class="td-profissao" data-label="Profissão">Arquiteta</td>
+                <td class="td-pacote" data-label="Pacote">Um Dia</td>
+                <td data-label="Sessão">02 Mai 2025</td>
+                <td data-label="Status"><span class="badge confirmed">Confirmada</span></td>
+                <td class="td-valor" data-label="Valor">R$ 2.800</td>
+              </tr>
+              <tr>
+                <td class="td-nome" data-label="Nome">Camila Ferreira</td>
+                <td class="td-profissao" data-label="Profissão">Nutricionista</td>
+                <td class="td-pacote" data-label="Pacote">A Rotina</td>
+                <td data-label="Sessão">08 Abr 2025</td>
+                <td data-label="Status"><span class="badge done">Concluída</span></td>
+                <td class="td-valor" data-label="Valor">R$ 1.550</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================
+         BRIEFINGS
+    ==================== -->
+    <section id="s-briefings" class="main-section">
+      <div class="topbar">
+        <p class="topbar-title">Briefings</p>
+        <div class="topbar-actions">
+          <a class="topbar-btn primary" href="briefing-formulario.md" target="_blank">+ Novo briefing</a>
+        </div>
+      </div>
+      <div class="page-content">
+        <p class="page-title">Formulários de briefing</p>
+        <p class="page-sub">Briefings preenchidos por sessão</p>
+
+        <div class="briefing-grid">
+          <div class="briefing-card">
+            <p class="bc-cliente">Ana Lima</p>
+            <p class="bc-data">15 Abr 2025 · Psicóloga</p>
+            <div class="bc-item"><strong>Ambiente:</strong> Consultório particular, Serra</div>
+            <div class="bc-item"><strong>Foco:</strong> Atendimentos + retratos + ambiente</div>
+            <div class="bc-item"><strong>Destaque:</strong> Poltrona azul, planta + livros</div>
+            <div class="bc-item"><strong>Evitar:</strong> Prontuários de pacientes</div>
+            <div class="bc-item"><strong>Redes:</strong> Instagram @analima.psico</div>
+          </div>
+
+          <div class="briefing-card">
+            <p class="bc-cliente">Mariana Costa</p>
+            <p class="bc-data">02 Mai 2025 · Arquiteta</p>
+            <div class="bc-item"><strong>Ambiente:</strong> Escritório + obra em andamento</div>
+            <div class="bc-item"><strong>Foco:</strong> Processo criativo, pranchetas, obra</div>
+            <div class="bc-item"><strong>Destaque:</strong> Mesa de projetos, maquetes</div>
+            <div class="bc-item"><strong>Evitar:</strong> Fotos muito formais/posadas</div>
+            <div class="bc-item"><strong>Redes:</strong> Instagram @marianacosta.arq</div>
+          </div>
+
+          <div class="briefing-card" style="border-style:dashed;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:0.75rem;min-height:200px;">
+            <p style="font-size:0.85rem;color:var(--warm-gray);font-weight:300;">Novo briefing</p>
+            <a href="briefing-formulario.md" target="_blank" style="font-size:0.75rem;color:var(--terra);font-weight:500;text-decoration:none;letter-spacing:0.06em;">Abrir formulário →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================
+         FINANCEIRO
+    ==================== -->
+    <section id="s-financeiro" class="main-section">
+      <div class="topbar">
+        <p class="topbar-title">Financeiro</p>
+        <div class="topbar-actions">
+          <button class="topbar-btn ghost">Exportar</button>
+        </div>
+      </div>
+      <div class="page-content">
+        <p class="page-title">Controle financeiro</p>
+        <p class="page-sub">Abril 2025</p>
+
+        <div class="fin-stats">
+          <div class="fin-card">
+            <p class="fin-label">Receita total (abril)</p>
+            <p class="fin-value positive">R$ 7.425</p>
+            <div class="fin-bar-wrap"><div class="fin-bar" style="width:85%"></div></div>
+          </div>
+          <div class="fin-card">
+            <p class="fin-label">Recebido</p>
+            <p class="fin-value">R$ 6.450</p>
+            <div class="fin-bar-wrap"><div class="fin-bar" style="width:70%;background:#4A7C59"></div></div>
+          </div>
+          <div class="fin-card">
+            <p class="fin-label">Pendente</p>
+            <p class="fin-value pending">R$ 975</p>
+            <div class="fin-bar-wrap"><div class="fin-bar" style="width:15%;background:var(--gold)"></div></div>
+          </div>
+        </div>
+
+        <div class="fin-table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Cliente</th>
+                <th>Pacote</th>
+                <th>Valor total</th>
+                <th>Parcela 1 (50%)</th>
+                <th>Parcela 2 (50%)</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="td-nome" data-label="Cliente">Camila Ferreira</td>
+                <td class="td-pacote" data-label="Pacote">A Rotina · 5h</td>
+                <td class="td-valor" data-label="Total">R$ 1.550</td>
+                <td data-label="Parcela 1"><span class="badge pay-ok">R$ 775 ✓</span></td>
+                <td data-label="Parcela 2"><span class="badge pay-ok">R$ 775 ✓</span></td>
+                <td data-label="Status"><span class="badge done">Pago</span></td>
+              </tr>
+              <tr>
+                <td class="td-nome" data-label="Cliente">Ana Lima</td>
+                <td class="td-pacote" data-label="Pacote">A Rotina · 5h</td>
+                <td class="td-valor" data-label="Total">R$ 1.550</td>
+                <td data-label="Parcela 1"><span class="badge pay-ok">R$ 775 ✓</span></td>
+                <td data-label="Parcela 2"><span class="badge pay-pend">R$ 775 —</span></td>
+                <td data-label="Status"><span class="badge pending">Parcial</span></td>
+              </tr>
+              <tr>
+                <td class="td-nome" data-label="Cliente">Mariana Costa</td>
+                <td class="td-pacote" data-label="Pacote">Um Dia · 8h</td>
+                <td class="td-valor" data-label="Total">R$ 2.800</td>
+                <td data-label="Parcela 1"><span class="badge pay-ok">R$ 1.400 ✓</span></td>
+                <td data-label="Parcela 2"><span class="badge pay-pend">R$ 1.400 —</span></td>
+                <td data-label="Status"><span class="badge pending">Parcial</span></td>
+              </tr>
+              <tr>
+                <td class="td-nome" data-label="Cliente">Fernanda Matos</td>
+                <td class="td-pacote" data-label="Pacote">O Espaço · 5h</td>
+                <td class="td-valor" data-label="Total">R$ 1.950</td>
+                <td data-label="Parcela 1"><span class="badge pay-pend">R$ 975 —</span></td>
+                <td data-label="Parcela 2"><span class="badge pay-pend">R$ 975 —</span></td>
+                <td data-label="Status"><span class="badge pending">Pendente</span></td>
+              </tr>
+              <tr>
+                <td class="td-nome" data-label="Cliente">Juliana Rocha</td>
+                <td class="td-pacote" data-label="Pacote">Primeiro Registro · 3h</td>
+                <td class="td-valor" data-label="Total">R$ 950</td>
+                <td data-label="Parcela 1"><span class="badge pay-pend">R$ 475 —</span></td>
+                <td data-label="Parcela 2"><span class="badge pay-pend">R$ 475 —</span></td>
+                <td data-label="Status"><span class="badge pending">Pendente</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    function showSection(name) {
+      // Update sidebar links
+      document.querySelectorAll('.sidebar-link').forEach(l => l.classList.remove('active'));
+      const map = { dashboard: 0, sessoes: 1, clientes: 2, briefings: 3, financeiro: 4 };
+      const links = document.querySelectorAll('.sidebar-link');
+      if (links[map[name]]) links[map[name]].classList.add('active');
+
+      // Update bottom nav items
+      document.querySelectorAll('.bnav-item').forEach(b => b.classList.remove('active'));
+      const bnavBtn = document.getElementById('bnav-' + name);
+      if (bnavBtn) bnavBtn.classList.add('active');
+
+      // Update sections
+      document.querySelectorAll('.main-section').forEach(s => s.classList.remove('active'));
+      const target = document.getElementById('s-' + name);
+      if (target) {
+        target.classList.add('active');
+        // Scroll main content to top on mobile
+        if (window.innerWidth < 1024) window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+  </script>
+
+</body>
+</html>
